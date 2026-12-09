@@ -5,7 +5,8 @@ services:
     image: prepitd:latest
     container_name: prepitd
     ports:
-      - "${PREPITD_PORT:-8000}:8000"
+      # 0.0.0.0 = reachable from every computer on the LAN at http://<this-computer-ip>:8000
+      - "0.0.0.0:${PREPITD_PORT:-8000}:8000"
     environment:
       # Leave empty to generate a key stored in the data volume, or set a long random string.
       PREPITD_SECRET_KEY: ${PREPITD_SECRET_KEY:-}

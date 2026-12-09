@@ -11,7 +11,7 @@ On the first run, the launcher does the following:
 1. Creates `.venv` and installs the Python dependencies.
 2. Builds the React frontend if it is not already built. A pre-built copy ships in `frontend/dist`, so Node.js is only needed if you change the UI.
 3. Initializes the SQLite database with the 10-module curriculum (50 exercises, 252 tests) and a demo class.
-4. Opens <http://127.0.0.1:8000>.
+4. Opens <http://127.0.0.1:8000> and prints the addresses other computers on the network can use (for example `http://192.168.1.233:8000`). The server listens on `0.0.0.0` by default, so the whole classroom LAN can connect.
 
 **Requirements:** Python 3.10+, and `gcc` on the `PATH` to compile student code. On Windows, use WinLibs or MSYS2. On macOS, run `xcode-select --install`. On Debian/Ubuntu, install `build-essential`.
 
@@ -43,7 +43,7 @@ Every row is checked before anything is written: invalid usernames, duplicates, 
 
 ```
 python prepitd.py --port 8080          # another port
-python prepitd.py --host 0.0.0.0       # serve the whole classroom LAN
+python prepitd.py --host 127.0.0.1     # this computer only (default: 0.0.0.0, the whole LAN)
 python prepitd.py --reset-db           # wipe and re-seed
 python prepitd.py --no-demo            # no demo students
 python prepitd.py --sandbox docker     # run student code in Docker containers

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """PrepITD - educational C programming platform.
 
-    python prepitd.py                 start the platform (http://127.0.0.1:8000)
+    python prepitd.py                 start the platform on every network interface (port 8000)
 
 Options:
-    --port 8000         HTTP port               --host 127.0.0.1   bind address (0.0.0.0 for a classroom LAN)
+    --port 8000         HTTP port               --host 0.0.0.0     bind address (127.0.0.1 = this computer only)
     --no-browser        don't open a browser    --reset-db          wipe and re-seed the database
     --no-demo           seed without demo students / activity
     --rebuild           force a rebuild of the React frontend (needs Node.js)
@@ -147,9 +147,29 @@ def check_compiler() -> bool:
 
 
 # ----------------------------------------------------------------- main
+def lan_addresses() -> list[str]:
+    """IPv4 addresses other machines on the LAN can use to reach this computer."""
+    import socket
+    found: list[str] = []
+    try:  # the interface used for outgoing traffic (no packet is actually sent)
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.connect(("10.255.255.255", 1))
+            found.append(s.getsockname()[0])
+    except OSError:
+        pass
+    try:
+        for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            found.append(info[4][0])
+    except OSError:
+        pass
+    # skip loopback, link-local and the virtual WSL/Docker/Hyper-V switches
+    return [ip for ip in dict.fromkeys(found)
+            if not ip.startswith(("127.", "169.254.", "172.17.", "192.168.96."))]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="PrepITD - learn C programming", formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--host", default=os.environ.get("PREPITD_HOST", "127.0.0.1"))
+    parser.add_argument("--host", default=os.environ.get("PREPITD_HOST", "0.0.0.0"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("PREPITD_PORT", "8000")))
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--reset-db", action="store_true")
@@ -195,11 +215,19 @@ def main() -> None:
         say("Loaded 10 modules / 50 exercises" + (" + demo class activity" if created["demo"] else ""), "g")
 
     url = f"http://{'127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host}:{args.port}"
+    if args.host in ("0.0.0.0", "::"):
+        lan = [f"http://{ip}:{args.port}" for ip in lan_addresses()]
+        lines = ["  Other computers on the network can open:"] + [f"    {C['b']}{u}{C['0']}" for u in lan] if lan \
+            else ["  No network connection found - only this computer can open the app."]
+        lines.append("  (If they cannot connect, allow the port in the firewall: see lan-setup.ps1 / README.)")
+    else:
+        lines = [f"  Listening on {args.host} only - other computers cannot connect (use --host 0.0.0.0)."]
+    lan_info = "\n".join(lines) + "\n"
     print(f"""
-  {C['g']}{C['b']}Ready!{C['0']}  Open {C['b']}{url}{C['0']}   (API docs: {url}/api/docs)
-
+  {C['g']}{C['b']}Ready!{C['0']}  Open {C['b']}{url}{C['0']} on this computer   (API docs: {url}/api/docs)
+{lan_info}
   Default accounts (change these passwords for real use):
-    🎒 student  / student123      🎓 teacher / teacher123      🛡️ admin / admin123
+    student / student123      teacher / teacher123      admin / admin123
     Demo class: marie.jean, pierre.louis, daniel.moise … (password student123)
 
   Press Ctrl+C to stop.
