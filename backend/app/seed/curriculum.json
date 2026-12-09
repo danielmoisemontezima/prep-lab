@@ -1,0 +1,3403 @@
+[
+ {
+  "code": "M1",
+  "title": "Variables and Data Types",
+  "icon": "🧮",
+  "description": "Store values in memory, read them from the keyboard and display them.",
+  "topics": [
+   "int",
+   "float",
+   "double",
+   "char",
+   "constants",
+   "scanf",
+   "printf"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M1.1",
+    "title": "Hello, C!",
+    "difficulty": "easy",
+    "statement": "Write your very first C program: it must display exactly\n\n```\nHello, World!\n```\n\nfollowed by a newline.",
+    "concept": "Every C program starts executing in the function **`main`**. To print text we use\n**`printf`**, which lives in the standard input/output library `<stdio.h>`.\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"Hi!\\n\");   /* \\n = new line */\n    return 0;           /* 0 means \"everything went fine\" */\n}\n```",
+    "objectives": [
+     "Understand the structure of a C program",
+     "Use printf to display text",
+     "Know what \\n does"
+    ],
+    "constraints": [
+     "The program reads no input",
+     "Output must match exactly (capital letters, comma, exclamation mark)"
+    ],
+    "hints": [
+     "Start from the starter code and replace the comment with a printf call.",
+     "Text goes between double quotes: printf(\"...\");",
+     "Don't forget \\n at the end of the line."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    /* Print Hello, World! here */\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "",
+      "expected": "Hello, World!\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "",
+      "expected": "Hello, World!\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "",
+      "expected": "Hello, World!\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M1.2",
+    "title": "Sum of Two Integers",
+    "difficulty": "easy",
+    "statement": "Read two integers `a` and `b` and display their sum.",
+    "concept": "A **variable** is a named box in memory. In C each variable has a **type**:\n\n| Type | Stores | printf / scanf |\n|------|--------|----------------|\n| `int` | whole numbers | `%d` |\n| `float` | decimal numbers (≈7 digits) | `%f` |\n| `double` | decimal numbers (≈15 digits) | `%f` / `%lf` |\n| `char` | one character | `%c` |\n\n`scanf` reads from the keyboard. It needs the **address** of the variable, hence the `&`:\n\n```c\nint age;\nscanf(\"%d\", &age);\nprintf(\"You are %d\\n\", age);\n```",
+    "objectives": [
+     "Declare int variables",
+     "Read integers with scanf",
+     "Display a computed value"
+    ],
+    "constraints": [
+     "-1 000 000 ≤ a, b ≤ 1 000 000",
+     "Print only the number"
+    ],
+    "hints": [
+     "Declare two int variables, e.g. int a, b;",
+     "scanf(\"%d %d\", &a, &b); reads both numbers.",
+     "printf(\"%d\\n\", a + b);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    /* read a and b, then print a + b */\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d\\n\", a + b);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3 4",
+      "expected": "7\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "10 -25",
+      "expected": "-15\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0 0",
+      "expected": "0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Check what happens with zeros."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1000000 1000000",
+      "expected": "2000000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Large values: is int enough?"
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-7 -8",
+      "expected": "-15\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Two negative numbers."
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M1.3",
+    "title": "Temperature Converter",
+    "difficulty": "medium",
+    "statement": "Read a temperature in degrees **Celsius** (a decimal number) and display it in **Fahrenheit**\nwith exactly **2 decimals**.\n\nFormula: `F = C × 9 / 5 + 32`",
+    "concept": "Decimal numbers use `float` or `double`. Beware of **integer division**:\n`9 / 5` equals `1` in C, because both operands are integers! Write `9.0 / 5.0` instead.\n\nTo control decimals: `printf(\"%.2f\", x)` prints `x` with 2 digits after the point.\nTo read a `double` with scanf use **`%lf`**.",
+    "objectives": [
+     "Use double variables",
+     "Avoid integer division",
+     "Format decimals with %.2f"
+    ],
+    "constraints": [
+     "-273.15 ≤ C ≤ 1000",
+     "Output: one number with 2 decimals"
+    ],
+    "hints": [
+     "double c; scanf(\"%lf\", &c);",
+     "9 / 5 is 1 in C. Use 9.0 / 5.0.",
+     "printf(\"%.2f\\n\", f);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    double celsius;\n    /* read, convert, print */\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    double c;\n    scanf(\"%lf\", &c);\n    printf(\"%.2f\\n\", c * 9.0 / 5.0 + 32.0);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "100",
+      "expected": "212.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-40",
+      "expected": "-40.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "37.5",
+      "expected": "99.50\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "0",
+      "expected": "32.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": "Did you use integer division 9/5?"
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-273.15",
+      "expected": "-459.67\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M1.4",
+    "title": "Circle Area",
+    "difficulty": "medium",
+    "statement": "Write a program that reads a radius and displays the area of a circle with **2 decimals**.\n\nFormula: `Area = PI × r × r` with `PI = 3.14159`.",
+    "concept": "A **constant** is a value that never changes. Two ways in C:\n\n```c\n#define PI 3.14159          /* preprocessor constant (text replacement) */\nconst double TAU = 6.28318; /* typed constant, cannot be modified */\n```\n\nUsing named constants makes programs readable and easy to change.",
+    "objectives": [
+     "Define constants with #define or const",
+     "Compute with floating point numbers"
+    ],
+    "constraints": [
+     "0 ≤ r ≤ 10 000",
+     "Use PI = 3.14159"
+    ],
+    "hints": [
+     "Use float or double variables.",
+     "#define PI 3.14159 goes above main.",
+     "printf(\"%.2f\\n\", PI * r * r);"
+    ],
+    "starter_code": "#include <stdio.h>\n\n#define PI 3.14159\n\nint main(void) {\n    double r;\n    /* your code here */\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\n#define PI 3.14159\n\nint main(void) {\n    double r;\n    scanf(\"%lf\", &r);\n    printf(\"%.2f\\n\", PI * r * r);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "78.54\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1",
+      "expected": "3.14\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "0.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "2.5",
+      "expected": "19.63\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "100",
+      "expected": "31415.90\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M1.5",
+    "title": "Data Type Inspector",
+    "difficulty": "hard",
+    "statement": "Read, in this order, an **integer**, a **decimal number** and a **character**, then display:\n\n```\nint: <the integer>\ndouble: <the decimal, 3 decimals>\nchar: <the character> (ASCII <its code>)\nnext char: <the following character in the ASCII table>\n```",
+    "concept": "A `char` is really a small integer: its **ASCII code**. `'A'` is 65, `'B'` is 66...\nSo `c + 1` is the next character, and `printf(\"%d\", c)` shows the code.\n\nCareful when reading a char after a number: the space/newline is still waiting in the input!\nWrite `scanf(\" %c\", &c)` - the **space before %c** skips whitespace.",
+    "objectives": [
+     "Mix several types in one program",
+     "Understand char as a number",
+     "Skip whitespace with \" %c\""
+    ],
+    "constraints": [
+     "The character is a printable, non-space ASCII character other than '~'"
+    ],
+    "hints": [
+     "scanf(\"%d %lf %c\", &i, &d, &c); works if you put spaces between the conversions.",
+     "printf(\"%c\", c) prints the character, printf(\"%d\", c) its code.",
+     "The next character is (char)(c + 1)."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int i;\n    double d;\n    char c;\n    /* your code here */\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int i;\n    double d;\n    char c;\n    scanf(\"%d %lf %c\", &i, &d, &c);\n    printf(\"int: %d\\n\", i);\n    printf(\"double: %.3f\\n\", d);\n    printf(\"char: %c (ASCII %d)\\n\", c, c);\n    printf(\"next char: %c\\n\", c + 1);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "42 3.14159 A",
+      "expected": "int: 42\ndouble: 3.142\nchar: A (ASCII 65)\nnext char: B\n",
+      "hidden": false,
+      "compare_mode": "tokens",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-7 0.5 z",
+      "expected": "int: -7\ndouble: 0.500\nchar: z (ASCII 122)\nnext char: {\n",
+      "hidden": false,
+      "compare_mode": "tokens",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0 -2.25 0",
+      "expected": "int: 0\ndouble: -2.250\nchar: 0 (ASCII 48)\nnext char: 1\n",
+      "hidden": true,
+      "compare_mode": "tokens",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "123456 1000.125 #",
+      "expected": "int: 123456\ndouble: 1000.125\nchar: # (ASCII 35)\nnext char: $\n",
+      "hidden": true,
+      "compare_mode": "tokens",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1 1 a",
+      "expected": "int: 1\ndouble: 1.000\nchar: a (ASCII 97)\nnext char: b\n",
+      "hidden": true,
+      "compare_mode": "tokens",
+      "failure_hint": ""
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M2",
+  "title": "Operators and Expressions",
+  "icon": "➗",
+  "description": "Combine values with arithmetic, relational and logical operators.",
+  "topics": [
+   "arithmetic operators",
+   "relational operators",
+   "logical operators",
+   "precedence"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M2.1",
+    "title": "Arithmetic Calculator",
+    "difficulty": "easy",
+    "statement": "Read two integers `a` and `b` (`b ≠ 0`) and display five lines:\n\n```\na + b = <sum>\na - b = <difference>\na * b = <product>\na / b = <integer quotient>\na % b = <remainder>\n```\n(with the real numbers instead of `a` and `b`, see the example).",
+    "concept": "C has five arithmetic operators: `+ - * / %`.\nWith integers, `/` is the **integer division** (`7 / 2 == 3`) and `%` is the **remainder** (`7 % 2 == 1`).\nThe sign of `%` follows the left operand: `-7 % 2 == -1`.",
+    "objectives": [
+     "Use the five arithmetic operators",
+     "Understand integer division and modulo"
+    ],
+    "constraints": [
+     "-10 000 ≤ a, b ≤ 10 000",
+     "b ≠ 0"
+    ],
+    "hints": [
+     "printf(\"%d + %d = %d\\n\", a, b, a + b);",
+     "To print a % sign in printf, write %%."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    /* print the 5 lines */\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"%d + %d = %d\\n\", a, b, a + b);\n    printf(\"%d - %d = %d\\n\", a, b, a - b);\n    printf(\"%d * %d = %d\\n\", a, b, a * b);\n    printf(\"%d / %d = %d\\n\", a, b, a / b);\n    printf(\"%d %% %d = %d\\n\", a, b, a % b);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "17 5",
+      "expected": "17 + 5 = 22\n17 - 5 = 12\n17 * 5 = 85\n17 / 5 = 3\n17 % 5 = 2\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "6 3",
+      "expected": "6 + 3 = 9\n6 - 3 = 3\n6 * 3 = 18\n6 / 3 = 2\n6 % 3 = 0\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "-17 5",
+      "expected": "-17 + 5 = -12\n-17 - 5 = -22\n-17 * 5 = -85\n-17 / 5 = -3\n-17 % 5 = -2\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "0 9",
+      "expected": "0 + 9 = 9\n0 - 9 = -9\n0 * 9 = 0\n0 / 9 = 0\n0 % 9 = 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "100 -7",
+      "expected": "100 + -7 = 93\n100 - -7 = 107\n100 * -7 = -700\n100 / -7 = -14\n100 % -7 = 2\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M2.2",
+    "title": "Comparing Numbers",
+    "difficulty": "easy",
+    "statement": "Read two integers `a` and `b` and display the result (0 or 1) of each comparison:\n\n```\na == b: <0 or 1>\na != b: ...\na < b: ...\na > b: ...\na <= b: ...\na >= b: ...\n```\n(literally `a` and `b`, not their values).",
+    "concept": "Relational operators compare two values and produce an **int**: `1` for true, `0` for false.\n\n`==` equal, `!=` different, `<`, `>`, `<=`, `>=`.\n\n**Watch out:** `=` assigns, `==` compares. Writing `if (x = 5)` is a classic bug!",
+    "objectives": [
+     "Use the six relational operators",
+     "Know that true is 1 and false is 0 in C"
+    ],
+    "constraints": [
+     "-1 000 000 ≤ a, b ≤ 1 000 000"
+    ],
+    "hints": [
+     "printf(\"a == b: %d\\n\", a == b);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"a == b: %d\\n\", a == b);\n    printf(\"a != b: %d\\n\", a != b);\n    printf(\"a < b: %d\\n\", a < b);\n    printf(\"a > b: %d\\n\", a > b);\n    printf(\"a <= b: %d\\n\", a <= b);\n    printf(\"a >= b: %d\\n\", a >= b);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3 8",
+      "expected": "a == b: 0\na != b: 1\na < b: 1\na > b: 0\na <= b: 1\na >= b: 0\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "5 5",
+      "expected": "a == b: 1\na != b: 0\na < b: 0\na > b: 0\na <= b: 1\na >= b: 1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "10 -2",
+      "expected": "a == b: 0\na != b: 1\na < b: 0\na > b: 1\na <= b: 0\na >= b: 1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "-4 -4",
+      "expected": "a == b: 1\na != b: 0\na < b: 0\na > b: 0\na <= b: 1\na >= b: 1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "0 1",
+      "expected": "a == b: 0\na != b: 1\na < b: 1\na > b: 0\na <= b: 1\na >= b: 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M2.3",
+    "title": "Seconds Converter",
+    "difficulty": "medium",
+    "statement": "Read a number of seconds and display it as `H:MM:SS`\n(minutes and seconds always on 2 digits).",
+    "concept": "Integer division and modulo are perfect for unit conversions:\n\n```c\nhours   = total / 3600;\nminutes = (total % 3600) / 60;\nseconds = total % 60;\n```\n`printf(\"%02d\", x)` pads with zeros to 2 digits.",
+    "objectives": [
+     "Use / and % together",
+     "Pad numbers with %02d"
+    ],
+    "constraints": [
+     "0 ≤ seconds ≤ 10 000 000"
+    ],
+    "hints": [
+     "1 hour = 3600 seconds.",
+     "printf(\"%d:%02d:%02d\\n\", h, m, s);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int total;\n    scanf(\"%d\", &total);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int t;\n    scanf(\"%d\", &t);\n    printf(\"%d:%02d:%02d\\n\", t / 3600, (t % 3600) / 60, t % 60);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3661",
+      "expected": "1:01:01\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "45",
+      "expected": "0:00:45\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "0:00:00\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "86399",
+      "expected": "23:59:59\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "10000000",
+      "expected": "2777:46:40\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M2.4",
+    "title": "Leap Year Expression",
+    "difficulty": "medium",
+    "statement": "Read a year and print `1` if it is a leap year, `0` otherwise - **using a single expression**\n(no `if` yet!).\n\nA year is a leap year if it is divisible by 4 **and not** by 100, **or** if it is divisible by 400.",
+    "concept": "Logical operators combine conditions:\n\n| Operator | Meaning |\n|---|---|\n| `&&` | AND - true if both are true |\n| `\\|\\|` | OR - true if at least one is true |\n| `!` | NOT |\n\n`&&` has **higher precedence** than `||`; use parentheses to make intent clear.",
+    "objectives": [
+     "Combine conditions with && and ||",
+     "Translate an English rule into an expression"
+    ],
+    "constraints": [
+     "1 ≤ year ≤ 100 000"
+    ],
+    "hints": [
+     "\"divisible by 4\" is year % 4 == 0.",
+     "(A && B) || C"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int year;\n    scanf(\"%d\", &year);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int y;\n    scanf(\"%d\", &y);\n    printf(\"%d\\n\", (y % 4 == 0 && y % 100 != 0) || y % 400 == 0);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "2024",
+      "expected": "1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1900",
+      "expected": "0\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "2000",
+      "expected": "1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Years divisible by 400 are leap years."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "2023",
+      "expected": "0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "2100",
+      "expected": "0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Divisible by 100 but not by 400."
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M2.5",
+    "title": "Precedence Puzzle",
+    "difficulty": "hard",
+    "statement": "Read three integers `a`, `b`, `c` (`c ≠ 0`) and display:\n\n```\na + b * c = ...\n(a + b) * c = ...\na - b / c = ...\na % c + b * 2 = ...\n!a || b && c = ...\naverage = ... (2 decimals, real division)\n```",
+    "concept": "**Precedence** decides which operator is applied first (highest first):\n\n1. `!` unary minus, casts\n2. `* / %`\n3. `+ -`\n4. `< <= > >=`\n5. `== !=`\n6. `&&`\n7. `||`\n\nOperators of equal precedence are evaluated left to right.\nTo force a real division, **cast** one operand: `(double)sum / 3`.",
+    "objectives": [
+     "Predict evaluation order",
+     "Use parentheses",
+     "Cast to double to avoid integer division"
+    ],
+    "constraints": [
+     "-1000 ≤ a, b, c ≤ 1000",
+     "c ≠ 0"
+    ],
+    "hints": [
+     "Let C evaluate the expressions exactly as written; don't add parentheses that change them.",
+     "(a + b + c) / 3 is an integer division!",
+     "Use (double)(a + b + c) / 3."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    printf(\"a + b * c = %d\\n\", a + b * c);\n    printf(\"(a + b) * c = %d\\n\", (a + b) * c);\n    printf(\"a - b / c = %d\\n\", a - b / c);\n    printf(\"a %% c + b * 2 = %d\\n\", a % c + b * 2);\n    printf(\"!a || b && c = %d\\n\", !a || b && c);\n    printf(\"average = %.2f\\n\", (double)(a + b + c) / 3);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "2 3 4",
+      "expected": "a + b * c = 14\n(a + b) * c = 20\na - b / c = 2\na % c + b * 2 = 8\n!a || b && c = 1\naverage = 3.00\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "0 5 1",
+      "expected": "a + b * c = 5\n(a + b) * c = 5\na - b / c = -5\na % c + b * 2 = 10\n!a || b && c = 1\naverage = 2.00\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "10 0 3",
+      "expected": "a + b * c = 10\n(a + b) * c = 30\na - b / c = 10\na % c + b * 2 = 1\n!a || b && c = 0\naverage = 4.33\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "-7 2 -3",
+      "expected": "a + b * c = -13\n(a + b) * c = 15\na - b / c = -7\na % c + b * 2 = 3\n!a || b && c = 1\naverage = -2.67\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1 1 1",
+      "expected": "a + b * c = 2\n(a + b) * c = 2\na - b / c = 0\na % c + b * 2 = 2\n!a || b && c = 1\naverage = 1.00\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M3",
+  "title": "Conditional Statements",
+  "icon": "🔀",
+  "description": "Make decisions: execute code only when a condition is true.",
+  "topics": [
+   "if",
+   "if else",
+   "else if"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M3.1",
+    "title": "Positive, Negative or Zero",
+    "difficulty": "easy",
+    "statement": "Read an integer and display `positive`, `negative` or `zero`.",
+    "concept": "```c\nif (condition) {\n    /* executed when condition is true (non-zero) */\n} else if (other_condition) {\n    ...\n} else {\n    /* executed otherwise */\n}\n```\nOnly **one** branch of an if / else if / else chain is executed.",
+    "objectives": [
+     "Write an if / else if / else chain"
+    ],
+    "constraints": [
+     "-10^9 ≤ n ≤ 10^9"
+    ],
+    "hints": [
+     "Three cases: n > 0, n < 0, otherwise.",
+     "Use else for the last case."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n > 0) {\n        printf(\"positive\\n\");\n    } else if (n < 0) {\n        printf(\"negative\\n\");\n    } else {\n        printf(\"zero\\n\");\n    }\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "positive\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-3",
+      "expected": "negative\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "zero\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1000000000",
+      "expected": "positive\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-1",
+      "expected": "negative\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M3.2",
+    "title": "Even or Odd",
+    "difficulty": "easy",
+    "statement": "Read an integer `n` and display `n is even` or `n is odd` (with the value of n).",
+    "concept": "A number is even when the remainder of its division by 2 is zero: `n % 2 == 0`.\n\n**Watch out:** For negative numbers `-3 % 2` is `-1`, not `1`. Testing `n % 2 == 0` (or `!= 0`) works for both signs.",
+    "objectives": [
+     "Use if / else",
+     "Use the modulo operator in a condition"
+    ],
+    "constraints": [
+     "-10^9 ≤ n ≤ 10^9"
+    ],
+    "hints": [
+     "if (n % 2 == 0) ... else ...",
+     "What does -3 % 2 give? Test with negative numbers."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    if (n % 2 == 0)\n        printf(\"%d is even\\n\", n);\n    else\n        printf(\"%d is odd\\n\", n);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "4",
+      "expected": "4 is even\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "7",
+      "expected": "7 is odd\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "0 is even\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Zero is even."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "-3",
+      "expected": "-3 is odd\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Negative odd numbers: -3 % 2 is -1, not 1."
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-10",
+      "expected": "-10 is even\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M3.3",
+    "title": "Letter Grade",
+    "difficulty": "medium",
+    "statement": "Read a score (integer) and display its letter grade:\n\n| Score | Grade |\n|---|---|\n| 90-100 | A |\n| 80-89 | B |\n| 70-79 | C |\n| 60-69 | D |\n| 0-59 | F |\n\nIf the score is below 0 or above 100, display `Invalid score`.",
+    "concept": "With an `else if` chain, conditions are tested **in order** and the first true one wins.\nOrder your tests from the highest threshold down, so each test can be simple:\n\n```c\nif (score >= 90) ...\nelse if (score >= 80) ...   /* here we already know score < 90 */\n```",
+    "objectives": [
+     "Order conditions in an else-if chain",
+     "Validate input ranges"
+    ],
+    "constraints": [
+     "-1000 ≤ score ≤ 1000"
+    ],
+    "hints": [
+     "Check validity first: if (score < 0 || score > 100).",
+     "Then go from A down to F."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int score;\n    scanf(\"%d\", &score);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int s;\n    scanf(\"%d\", &s);\n    if (s < 0 || s > 100) printf(\"Invalid score\\n\");\n    else if (s >= 90) printf(\"A\\n\");\n    else if (s >= 80) printf(\"B\\n\");\n    else if (s >= 70) printf(\"C\\n\");\n    else if (s >= 60) printf(\"D\\n\");\n    else printf(\"F\\n\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "95",
+      "expected": "A\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "42",
+      "expected": "F\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "80",
+      "expected": "B\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Boundary: exactly 80."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "101",
+      "expected": "Invalid score\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Above 100 is invalid."
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-5",
+      "expected": "Invalid score\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Below 0 is invalid."
+     },
+     {
+      "name": "Hidden 4",
+      "input": "60",
+      "expected": "D\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Boundary: exactly 60."
+     },
+     {
+      "name": "Hidden 5",
+      "input": "79",
+      "expected": "C\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M3.4",
+    "title": "Leap Year",
+    "difficulty": "medium",
+    "statement": "Read a year and display `<year> is a leap year` or `<year> is not a leap year`.\n\nRules: divisible by 4 → leap, **except** divisible by 100 → not leap, **except** divisible by 400 → leap.",
+    "concept": "Nested conditions can express exceptions to rules:\n\n```c\nif (y % 400 == 0) leap = 1;\nelse if (y % 100 == 0) leap = 0;\nelse if (y % 4 == 0) leap = 1;\nelse leap = 0;\n```\nStart with the most specific rule!",
+    "objectives": [
+     "Express rules with exceptions",
+     "Store a decision in a variable"
+    ],
+    "constraints": [
+     "1 ≤ year ≤ 100 000"
+    ],
+    "hints": [
+     "Test 400 first, then 100, then 4."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int year;\n    scanf(\"%d\", &year);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int y, leap;\n    scanf(\"%d\", &y);\n    if (y % 400 == 0) leap = 1;\n    else if (y % 100 == 0) leap = 0;\n    else if (y % 4 == 0) leap = 1;\n    else leap = 0;\n    if (leap) printf(\"%d is a leap year\\n\", y);\n    else printf(\"%d is not a leap year\\n\", y);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "2024",
+      "expected": "2024 is a leap year\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "2023",
+      "expected": "2023 is not a leap year\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "1900",
+      "expected": "1900 is not a leap year\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "2000",
+      "expected": "2000 is a leap year\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "2400",
+      "expected": "2400 is a leap year\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "1",
+      "expected": "1 is not a leap year\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M3.5",
+    "title": "Triangle Classifier",
+    "difficulty": "hard",
+    "statement": "Read three side lengths (integers). Display:\n\n* `Not a triangle` if any side is ≤ 0 or if the triangle inequality fails\n  (each side must be **strictly less** than the sum of the other two);\n* otherwise the type on the first line - `Equilateral`, `Isosceles` or `Scalene` -\n  and on a second line `Right triangle: yes` or `Right triangle: no`.",
+    "concept": "Complex decisions are easier when split into steps and stored in well named variables:\n\n```c\nint valid = a > 0 && b > 0 && c > 0 && a < b + c && ...;\nint right = a*a + b*b == c*c || ...;\n```\nThen use these flags in simple `if` statements.",
+    "objectives": [
+     "Decompose a complex decision",
+     "Combine logical operators",
+     "Use boolean flags"
+    ],
+    "constraints": [
+     "-1000 ≤ a, b, c ≤ 1000"
+    ],
+    "hints": [
+     "Validate first, then classify.",
+     "Equilateral: all three equal. Isosceles: exactly two equal.",
+     "Right triangle: test the Pythagorean relation for each side as hypotenuse."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    if (a <= 0 || b <= 0 || c <= 0 || a >= b + c || b >= a + c || c >= a + b) {\n        printf(\"Not a triangle\\n\");\n        return 0;\n    }\n    if (a == b && b == c) printf(\"Equilateral\\n\");\n    else if (a == b || b == c || a == c) printf(\"Isosceles\\n\");\n    else printf(\"Scalene\\n\");\n    int right = a * a + b * b == c * c || a * a + c * c == b * b || b * b + c * c == a * a;\n    printf(\"Right triangle: %s\\n\", right ? \"yes\" : \"no\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3 4 5",
+      "expected": "Scalene\nRight triangle: yes\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "2 2 2",
+      "expected": "Equilateral\nRight triangle: no\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "1 2 3",
+      "expected": "Not a triangle\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Degenerate triangle: 1 + 2 is not strictly greater than 3."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "5 5 8",
+      "expected": "Isosceles\nRight triangle: no\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "0 4 4",
+      "expected": "Not a triangle\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "A side of length 0 is invalid."
+     },
+     {
+      "name": "Hidden 4",
+      "input": "13 5 12",
+      "expected": "Scalene\nRight triangle: yes\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "The hypotenuse is not always the last side."
+     },
+     {
+      "name": "Hidden 5",
+      "input": "-3 4 5",
+      "expected": "Not a triangle\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Negative sides are invalid."
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M4",
+  "title": "Switch Statements",
+  "icon": "🎛️",
+  "description": "Choose between many fixed values elegantly with switch.",
+  "topics": [
+   "switch",
+   "case",
+   "break",
+   "default"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M4.1",
+    "title": "Day of the Week",
+    "difficulty": "easy",
+    "statement": "Read a number between 1 and 7 and display the day name (`1` → `Monday` ... `7` → `Sunday`). Otherwise display `Invalid day`.",
+    "concept": "```c\nswitch (expression) {\n    case 1:\n        printf(\"one\\n\");\n        break;          /* leave the switch */\n    case 2:\n        printf(\"two\\n\");\n        break;\n    default:            /* none of the cases matched */\n        printf(\"other\\n\");\n}\n```\n`switch` works with **integer** values (int, char), not with strings or doubles.",
+    "objectives": [
+     "Write a switch with several cases",
+     "Use break and default"
+    ],
+    "constraints": [
+     "-100 ≤ n ≤ 100"
+    ],
+    "hints": [
+     "One case per day, each ending with break.",
+     "default handles invalid numbers."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int day;\n    scanf(\"%d\", &day);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int d;\n    scanf(\"%d\", &d);\n    switch (d) {\n        case 1: printf(\"Monday\\n\"); break;\n        case 2: printf(\"Tuesday\\n\"); break;\n        case 3: printf(\"Wednesday\\n\"); break;\n        case 4: printf(\"Thursday\\n\"); break;\n        case 5: printf(\"Friday\\n\"); break;\n        case 6: printf(\"Saturday\\n\"); break;\n        case 7: printf(\"Sunday\\n\"); break;\n        default: printf(\"Invalid day\\n\");\n    }\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "1",
+      "expected": "Monday\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "6",
+      "expected": "Saturday\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "7",
+      "expected": "Sunday\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "0",
+      "expected": "Invalid day\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-2",
+      "expected": "Invalid day\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "3",
+      "expected": "Wednesday\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M4.2",
+    "title": "Vowel or Consonant",
+    "difficulty": "easy",
+    "statement": "Read one character. Display `vowel` if it is a, e, i, o, u, y (lower or upper case),\n`consonant` for any other letter and `not a letter` otherwise.",
+    "concept": "Cases without `break` **fall through** to the next one. This lets several values share code:\n\n```c\nswitch (c) {\n    case 'a': case 'A':\n    case 'e': case 'E':\n        printf(\"vowel\\n\");\n        break;\n}\n```\nCharacters are integers, so `switch` on a `char` is allowed.",
+    "objectives": [
+     "Use fall-through to group cases",
+     "Switch on characters"
+    ],
+    "constraints": [
+     "Input is a single printable character"
+    ],
+    "hints": [
+     "Group the 12 vowel cases together.",
+     "In default, check if it is a letter: (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    char c;\n    scanf(\" %c\", &c);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    char c;\n    scanf(\" %c\", &c);\n    switch (c) {\n        case 'a': case 'e': case 'i': case 'o': case 'u': case 'y':\n        case 'A': case 'E': case 'I': case 'O': case 'U': case 'Y':\n            printf(\"vowel\\n\");\n            break;\n        default:\n            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))\n                printf(\"consonant\\n\");\n            else\n                printf(\"not a letter\\n\");\n    }\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "a",
+      "expected": "vowel\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "k",
+      "expected": "consonant\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "E",
+      "expected": "vowel\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "7",
+      "expected": "not a letter\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "Z",
+      "expected": "consonant\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "?",
+      "expected": "not a letter\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M4.3",
+    "title": "Simple Calculator",
+    "difficulty": "medium",
+    "statement": "Read an expression `a op b` where `a` and `b` are integers and `op` is one of `+ - * / %`.\nDisplay the integer result.\n\n* Division or modulo by 0 → `Error: division by zero`\n* Any other operator → `Error: unknown operator`",
+    "concept": "Reading mixed input: `scanf(\"%d %c %d\", &a, &op, &b)` reads an int, skips spaces, reads a\ncharacter, then another int. A `switch` on `op` selects the operation.",
+    "objectives": [
+     "Switch on an operator character",
+     "Handle error cases inside cases"
+    ],
+    "constraints": [
+     "-10 000 ≤ a, b ≤ 10 000"
+    ],
+    "hints": [
+     "case '/': if (b == 0) ... else ...; break;",
+     "default: for unknown operators."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    char op;\n    scanf(\"%d %c %d\", &a, &op, &b);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    char op;\n    scanf(\"%d %c %d\", &a, &op, &b);\n    switch (op) {\n        case '+': printf(\"%d\\n\", a + b); break;\n        case '-': printf(\"%d\\n\", a - b); break;\n        case '*': printf(\"%d\\n\", a * b); break;\n        case '/':\n        case '%':\n            if (b == 0) printf(\"Error: division by zero\\n\");\n            else printf(\"%d\\n\", op == '/' ? a / b : a % b);\n            break;\n        default: printf(\"Error: unknown operator\\n\");\n    }\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "6 * 7",
+      "expected": "42\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "20 / 3",
+      "expected": "6\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "5 / 0",
+      "expected": "Error: division by zero\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "9 % 4",
+      "expected": "1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "3 ^ 2",
+      "expected": "Error: unknown operator\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "-8 - 12",
+      "expected": "-20\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 5",
+      "input": "7 % 0",
+      "expected": "Error: division by zero\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M4.4",
+    "title": "Days in a Month",
+    "difficulty": "medium",
+    "statement": "Read a month number (1-12) and a year. Display the number of days in that month.\nFebruary has 29 days in leap years. Invalid month → `Invalid month`.",
+    "concept": "Fall-through makes grouping natural:\n\n```c\nswitch (month) {\n    case 4: case 6: case 9: case 11:\n        days = 30; break;\n    case 2:\n        days = leap ? 29 : 28; break;\n    ...\n}\n```",
+    "objectives": [
+     "Group many cases",
+     "Combine switch with a condition"
+    ],
+    "constraints": [
+     "1 ≤ year ≤ 100 000"
+    ],
+    "hints": [
+     "Months with 31 days: 1 3 5 7 8 10 12.",
+     "Reuse your leap year expression from M2.4."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int month, year;\n    scanf(\"%d %d\", &month, &year);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int m, y;\n    scanf(\"%d %d\", &m, &y);\n    switch (m) {\n        case 1: case 3: case 5: case 7: case 8: case 10: case 12:\n            printf(\"31\\n\"); break;\n        case 4: case 6: case 9: case 11:\n            printf(\"30\\n\"); break;\n        case 2:\n            printf(\"%d\\n\", ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) ? 29 : 28); break;\n        default:\n            printf(\"Invalid month\\n\");\n    }\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "2 2024",
+      "expected": "29\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "4 2023",
+      "expected": "30\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "2 1900",
+      "expected": "28\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "12 2020",
+      "expected": "31\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "13 2020",
+      "expected": "Invalid month\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "2 2000",
+      "expected": "29\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 5",
+      "input": "0 1999",
+      "expected": "Invalid month\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M4.5",
+    "title": "Mini ATM",
+    "difficulty": "hard",
+    "statement": "Simulate an ATM. Read the current balance (decimal), an option and an amount (decimal):\n\n| Option | Action |\n|---|---|\n| 1 | Deposit `amount` |\n| 2 | Withdraw `amount` |\n| 3 | Check balance (amount is ignored) |\n\nDisplay `Balance: X` with 2 decimals after the operation.\n\n* Amount ≤ 0 for options 1 or 2 → `Invalid amount`\n* Withdrawal larger than the balance → `Insufficient funds` (balance unchanged, do **not** print it)\n* Other option → `Invalid option`",
+    "concept": "Real programs mix control structures: a `switch` selects the operation and `if` statements\ninside each `case` validate the data. Keep each case short and always end it with `break`.",
+    "objectives": [
+     "Combine switch and if",
+     "Validate user input",
+     "Work with doubles"
+    ],
+    "constraints": [
+     "0 ≤ balance ≤ 10^6",
+     "-10^6 ≤ amount ≤ 10^6"
+    ],
+    "hints": [
+     "Check option first, then validate the amount inside the case.",
+     "Print the balance only when the operation succeeded."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    double balance, amount;\n    int option;\n    scanf(\"%lf %d %lf\", &balance, &option, &amount);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    double bal, amt;\n    int opt;\n    scanf(\"%lf %d %lf\", &bal, &opt, &amt);\n    switch (opt) {\n        case 1:\n            if (amt <= 0) { printf(\"Invalid amount\\n\"); break; }\n            bal += amt;\n            printf(\"Balance: %.2f\\n\", bal);\n            break;\n        case 2:\n            if (amt <= 0) { printf(\"Invalid amount\\n\"); break; }\n            if (amt > bal) { printf(\"Insufficient funds\\n\"); break; }\n            bal -= amt;\n            printf(\"Balance: %.2f\\n\", bal);\n            break;\n        case 3:\n            printf(\"Balance: %.2f\\n\", bal);\n            break;\n        default:\n            printf(\"Invalid option\\n\");\n    }\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "100 1 50",
+      "expected": "Balance: 150.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "100 2 30.5",
+      "expected": "Balance: 69.50\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "100 2 150",
+      "expected": "Insufficient funds\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "250.75 3 0",
+      "expected": "Balance: 250.75\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "100 1 -5",
+      "expected": "Invalid amount\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "100 7 10",
+      "expected": "Invalid option\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 5",
+      "input": "80 2 80",
+      "expected": "Balance: 0.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M5",
+  "title": "Loops",
+  "icon": "🔁",
+  "description": "Repeat instructions with while, do-while and for.",
+  "topics": [
+   "while",
+   "do while",
+   "for"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M5.1",
+    "title": "Count to N",
+    "difficulty": "easy",
+    "statement": "Read a positive integer `N` and display the numbers from 1 to N on one line, separated by single spaces.",
+    "concept": "The `for` loop has three parts: **initialisation; condition; update**.\n\n```c\nfor (int i = 1; i <= 5; i++) {\n    printf(\"%d \", i);\n}\n```\nThe body runs while the condition is true; `i++` adds 1 after each iteration.",
+    "objectives": [
+     "Write a for loop",
+     "Control separators in output"
+    ],
+    "constraints": [
+     "1 ≤ N ≤ 1000"
+    ],
+    "hints": [
+     "Print a space before every number except the first: if (i > 1) printf(\" \");",
+     "End with a newline after the loop."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= n; i++) {\n        if (i > 1) printf(\" \");\n        printf(\"%d\", i);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "1 2 3 4 5\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1",
+      "expected": "1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "10",
+      "expected": "1 2 3 4 5 6 7 8 9 10\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "100",
+      "expected": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M5.2",
+    "title": "Sum from 1 to N",
+    "difficulty": "easy",
+    "statement": "Read an integer `N ≥ 0` and display the sum `1 + 2 + ... + N` using a **while** loop.",
+    "concept": "```c\nint i = 1;\nwhile (i <= n) {\n    sum += i;   /* same as sum = sum + i */\n    i++;\n}\n```\nAn **accumulator** variable (`sum`) must be initialised to 0 **before** the loop.\nFor big sums use `long long` (printed with `%lld`).",
+    "objectives": [
+     "Write a while loop",
+     "Use an accumulator"
+    ],
+    "constraints": [
+     "0 ≤ N ≤ 1 000 000"
+    ],
+    "hints": [
+     "Initialise sum to 0.",
+     "1 + ... + 1 000 000 does not fit in an int: use long long."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, i = 1;\n    long long sum = 0;\n    scanf(\"%d\", &n);\n    while (i <= n) {\n        sum += i;\n        i++;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "15\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "100",
+      "expected": "5050\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "N = 0: the sum is empty."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1",
+      "expected": "1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1000000",
+      "expected": "500000500000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Overflow: use long long."
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M5.3",
+    "title": "Multiplication Table",
+    "difficulty": "medium",
+    "statement": "Read an integer `N` and display its multiplication table from 1 to 10 in the form `N x i = result`.",
+    "concept": "Loops are ideal for producing structured output. The loop variable can be used inside the body\nin any computation: `printf(\"%d x %d = %d\\n\", n, i, n * i);`",
+    "objectives": [
+     "Use the loop counter in computations"
+    ],
+    "constraints": [
+     "-1000 ≤ N ≤ 1000"
+    ],
+    "hints": [
+     "for (int i = 1; i <= 10; i++)"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    for (int i = 1; i <= 10; i++)\n        printf(\"%d x %d = %d\\n\", n, i, n * i);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "7",
+      "expected": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1",
+      "expected": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n0 x 6 = 0\n0 x 7 = 0\n0 x 8 = 0\n0 x 9 = 0\n0 x 10 = 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "-3",
+      "expected": "-3 x 1 = -3\n-3 x 2 = -6\n-3 x 3 = -9\n-3 x 4 = -12\n-3 x 5 = -15\n-3 x 6 = -18\n-3 x 7 = -21\n-3 x 8 = -24\n-3 x 9 = -27\n-3 x 10 = -30\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "12",
+      "expected": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M5.4",
+    "title": "Input Validator",
+    "difficulty": "medium",
+    "statement": "Read integers one by one until you read one between **1 and 10** (inclusive).\nFor each invalid number display `Invalid: X`. For the valid one display `Accepted: X` and stop.",
+    "concept": "The **do-while** loop runs its body **at least once** and tests the condition at the end -\nperfect for \"ask until the answer is valid\":\n\n```c\ndo {\n    scanf(\"%d\", &x);\n} while (x < 1 || x > 10);\n```",
+    "objectives": [
+     "Use do-while",
+     "Validate input repeatedly"
+    ],
+    "constraints": [
+     "At most 100 numbers",
+     "The input always contains a valid number"
+    ],
+    "hints": [
+     "Inside the loop: read, then print Invalid if out of range.",
+     "The loop condition is the opposite of 'valid'."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int x;\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int x;\n    do {\n        scanf(\"%d\", &x);\n        if (x < 1 || x > 10) printf(\"Invalid: %d\\n\", x);\n    } while (x < 1 || x > 10);\n    printf(\"Accepted: %d\\n\", x);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "15 -2 7",
+      "expected": "Invalid: 15\nInvalid: -2\nAccepted: 7\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "5",
+      "expected": "Accepted: 5\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0 11 100 10",
+      "expected": "Invalid: 0\nInvalid: 11\nInvalid: 100\nAccepted: 10\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1",
+      "expected": "Accepted: 1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-5 -5 -5 3 8",
+      "expected": "Invalid: -5\nInvalid: -5\nInvalid: -5\nAccepted: 3\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M5.5",
+    "title": "Prime Numbers up to N",
+    "difficulty": "hard",
+    "statement": "Read an integer `N` and display all prime numbers ≤ N on one line separated by spaces. If there are none, display `None`.",
+    "concept": "**Nested loops**: an outer loop over candidates, an inner loop testing divisors.\n\nA number `p ≥ 2` is prime if no `d` with `2 ≤ d` and `d * d ≤ p` divides it.\nTesting only up to √p makes the program much faster.\n\nUse a **flag** variable to remember if a divisor was found, and `break` to exit the inner loop early.",
+    "objectives": [
+     "Write nested loops",
+     "Use break and flags",
+     "Think about efficiency"
+    ],
+    "constraints": [
+     "-100 ≤ N ≤ 100 000",
+     "Time limit: 2 seconds"
+    ],
+    "hints": [
+     "1 is not prime; neither are numbers < 2.",
+     "Inner loop: for (d = 2; d * d <= p; d++)",
+     "Count how many you printed to know if you must print None."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, count = 0;\n    scanf(\"%d\", &n);\n    for (int p = 2; p <= n; p++) {\n        int prime = 1;\n        for (int d = 2; d * d <= p; d++) {\n            if (p % d == 0) { prime = 0; break; }\n        }\n        if (prime) {\n            if (count > 0) printf(\" \");\n            printf(\"%d\", p);\n            count++;\n        }\n    }\n    if (count == 0) printf(\"None\");\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "20",
+      "expected": "2 3 5 7 11 13 17 19\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "2",
+      "expected": "2\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "1",
+      "expected": "None\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "1 is not a prime number."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "-5",
+      "expected": "None\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Negative N: no primes."
+     },
+     {
+      "name": "Hidden 3",
+      "input": "30000",
+      "expected": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47 53 59 61 67 71 73 79 83 89 97 101 103 107 109 113 127 131 137 139 149 151 157 163 167 173 179 181 191 193 197 199 211 223 227 229 233 239 241 251 257 263 269 271 277 281 283 293 307 311 313 317 331 337 347 349 353 359 367 373 379 383 389 397 401 409 419 421 431 433 439 443 449 457 461 463 467 479 487 491 499 503 509 521 523 541 547 557 563 569 571 577 587 593 599 601 607 613 617 619 631 641 643 647 653 659 661 673 677 683 691 701 709 719 727 733 739 743 751 757 761 769 773 787 797 809 811 821 823 827 829 839 853 857 859 863 877 881 883 887 907 911 919 929 937 941 947 953 967 971 977 983 991 997 1009 1013 1019 1021 1031 1033 1039 1049 1051 1061 1063 1069 1087 1091 1093 1097 1103 1109 1117 1123 1129 1151 1153 1163 1171 1181 1187 1193 1201 1213 1217 1223 1229 1231 1237 1249 1259 1277 1279 1283 1289 1291 1297 1301 1303 1307 1319 1321 1327 1361 1367 1373 1381 1399 1409 1423 1427 1429 1433 1439 1447 1451 1453 1459 1471 1481 1483 1487 1489 1493 1499 1511 1523 1531 1543 1549 1553 1559 1567 1571 1579 1583 1597 1601 1607 1609 1613 1619 1621 1627 1637 1657 1663 1667 1669 1693 1697 1699 1709 1721 1723 1733 1741 1747 1753 1759 1777 1783 1787 1789 1801 1811 1823 1831 1847 1861 1867 1871 1873 1877 1879 1889 1901 1907 1913 1931 1933 1949 1951 1973 1979 1987 1993 1997 1999 2003 2011 2017 2027 2029 2039 2053 2063 2069 2081 2083 2087 2089 2099 2111 2113 2129 2131 2137 2141 2143 2153 2161 2179 2203 2207 2213 2221 2237 2239 2243 2251 2267 2269 2273 2281 2287 2293 2297 2309 2311 2333 2339 2341 2347 2351 2357 2371 2377 2381 2383 2389 2393 2399 2411 2417 2423 2437 2441 2447 2459 2467 2473 2477 2503 2521 2531 2539 2543 2549 2551 2557 2579 2591 2593 2609 2617 2621 2633 2647 2657 2659 2663 2671 2677 2683 2687 2689 2693 2699 2707 2711 2713 2719 2729 2731 2741 2749 2753 2767 2777 2789 2791 2797 2801 2803 2819 2833 2837 2843 2851 2857 2861 2879 2887 2897 2903 2909 2917 2927 2939 2953 2957 2963 2969 2971 2999 3001 3011 3019 3023 3037 3041 3049 3061 3067 3079 3083 3089 3109 3119 3121 3137 3163 3167 3169 3181 3187 3191 3203 3209 3217 3221 3229 3251 3253 3257 3259 3271 3299 3301 3307 3313 3319 3323 3329 3331 3343 3347 3359 3361 3371 3373 3389 3391 3407 3413 3433 3449 3457 3461 3463 3467 3469 3491 3499 3511 3517 3527 3529 3533 3539 3541 3547 3557 3559 3571 3581 3583 3593 3607 3613 3617 3623 3631 3637 3643 3659 3671 3673 3677 3691 3697 3701 3709 3719 3727 3733 3739 3761 3767 3769 3779 3793 3797 3803 3821 3823 3833 3847 3851 3853 3863 3877 3881 3889 3907 3911 3917 3919 3923 3929 3931 3943 3947 3967 3989 4001 4003 4007 4013 4019 4021 4027 4049 4051 4057 4073 4079 4091 4093 4099 4111 4127 4129 4133 4139 4153 4157 4159 4177 4201 4211 4217 4219 4229 4231 4241 4243 4253 4259 4261 4271 4273 4283 4289 4297 4327 4337 4339 4349 4357 4363 4373 4391 4397 4409 4421 4423 4441 4447 4451 4457 4463 4481 4483 4493 4507 4513 4517 4519 4523 4547 4549 4561 4567 4583 4591 4597 4603 4621 4637 4639 4643 4649 4651 4657 4663 4673 4679 4691 4703 4721 4723 4729 4733 4751 4759 4783 4787 4789 4793 4799 4801 4813 4817 4831 4861 4871 4877 4889 4903 4909 4919 4931 4933 4937 4943 4951 4957 4967 4969 4973 4987 4993 4999 5003 5009 5011 5021 5023 5039 5051 5059 5077 5081 5087 5099 5101 5107 5113 5119 5147 5153 5167 5171 5179 5189 5197 5209 5227 5231 5233 5237 5261 5273 5279 5281 5297 5303 5309 5323 5333 5347 5351 5381 5387 5393 5399 5407 5413 5417 5419 5431 5437 5441 5443 5449 5471 5477 5479 5483 5501 5503 5507 5519 5521 5527 5531 5557 5563 5569 5573 5581 5591 5623 5639 5641 5647 5651 5653 5657 5659 5669 5683 5689 5693 5701 5711 5717 5737 5741 5743 5749 5779 5783 5791 5801 5807 5813 5821 5827 5839 5843 5849 5851 5857 5861 5867 5869 5879 5881 5897 5903 5923 5927 5939 5953 5981 5987 6007 6011 6029 6037 6043 6047 6053 6067 6073 6079 6089 6091 6101 6113 6121 6131 6133 6143 6151 6163 6173 6197 6199 6203 6211 6217 6221 6229 6247 6257 6263 6269 6271 6277 6287 6299 6301 6311 6317 6323 6329 6337 6343 6353 6359 6361 6367 6373 6379 6389 6397 6421 6427 6449 6451 6469 6473 6481 6491 6521 6529 6547 6551 6553 6563 6569 6571 6577 6581 6599 6607 6619 6637 6653 6659 6661 6673 6679 6689 6691 6701 6703 6709 6719 6733 6737 6761 6763 6779 6781 6791 6793 6803 6823 6827 6829 6833 6841 6857 6863 6869 6871 6883 6899 6907 6911 6917 6947 6949 6959 6961 6967 6971 6977 6983 6991 6997 7001 7013 7019 7027 7039 7043 7057 7069 7079 7103 7109 7121 7127 7129 7151 7159 7177 7187 7193 7207 7211 7213 7219 7229 7237 7243 7247 7253 7283 7297 7307 7309 7321 7331 7333 7349 7351 7369 7393 7411 7417 7433 7451 7457 7459 7477 7481 7487 7489 7499 7507 7517 7523 7529 7537 7541 7547 7549 7559 7561 7573 7577 7583 7589 7591 7603 7607 7621 7639 7643 7649 7669 7673 7681 7687 7691 7699 7703 7717 7723 7727 7741 7753 7757 7759 7789 7793 7817 7823 7829 7841 7853 7867 7873 7877 7879 7883 7901 7907 7919 7927 7933 7937 7949 7951 7963 7993 8009 8011 8017 8039 8053 8059 8069 8081 8087 8089 8093 8101 8111 8117 8123 8147 8161 8167 8171 8179 8191 8209 8219 8221 8231 8233 8237 8243 8263 8269 8273 8287 8291 8293 8297 8311 8317 8329 8353 8363 8369 8377 8387 8389 8419 8423 8429 8431 8443 8447 8461 8467 8501 8513 8521 8527 8537 8539 8543 8563 8573 8581 8597 8599 8609 8623 8627 8629 8641 8647 8663 8669 8677 8681 8689 8693 8699 8707 8713 8719 8731 8737 8741 8747 8753 8761 8779 8783 8803 8807 8819 8821 8831 8837 8839 8849 8861 8863 8867 8887 8893 8923 8929 8933 8941 8951 8963 8969 8971 8999 9001 9007 9011 9013 9029 9041 9043 9049 9059 9067 9091 9103 9109 9127 9133 9137 9151 9157 9161 9173 9181 9187 9199 9203 9209 9221 9227 9239 9241 9257 9277 9281 9283 9293 9311 9319 9323 9337 9341 9343 9349 9371 9377 9391 9397 9403 9413 9419 9421 9431 9433 9437 9439 9461 9463 9467 9473 9479 9491 9497 9511 9521 9533 9539 9547 9551 9587 9601 9613 9619 9623 9629 9631 9643 9649 9661 9677 9679 9689 9697 9719 9721 9733 9739 9743 9749 9767 9769 9781 9787 9791 9803 9811 9817 9829 9833 9839 9851 9857 9859 9871 9883 9887 9901 9907 9923 9929 9931 9941 9949 9967 9973 10007 10009 10037 10039 10061 10067 10069 10079 10091 10093 10099 10103 10111 10133 10139 10141 10151 10159 10163 10169 10177 10181 10193 10211 10223 10243 10247 10253 10259 10267 10271 10273 10289 10301 10303 10313 10321 10331 10333 10337 10343 10357 10369 10391 10399 10427 10429 10433 10453 10457 10459 10463 10477 10487 10499 10501 10513 10529 10531 10559 10567 10589 10597 10601 10607 10613 10627 10631 10639 10651 10657 10663 10667 10687 10691 10709 10711 10723 10729 10733 10739 10753 10771 10781 10789 10799 10831 10837 10847 10853 10859 10861 10867 10883 10889 10891 10903 10909 10937 10939 10949 10957 10973 10979 10987 10993 11003 11027 11047 11057 11059 11069 11071 11083 11087 11093 11113 11117 11119 11131 11149 11159 11161 11171 11173 11177 11197 11213 11239 11243 11251 11257 11261 11273 11279 11287 11299 11311 11317 11321 11329 11351 11353 11369 11383 11393 11399 11411 11423 11437 11443 11447 11467 11471 11483 11489 11491 11497 11503 11519 11527 11549 11551 11579 11587 11593 11597 11617 11621 11633 11657 11677 11681 11689 11699 11701 11717 11719 11731 11743 11777 11779 11783 11789 11801 11807 11813 11821 11827 11831 11833 11839 11863 11867 11887 11897 11903 11909 11923 11927 11933 11939 11941 11953 11959 11969 11971 11981 11987 12007 12011 12037 12041 12043 12049 12071 12073 12097 12101 12107 12109 12113 12119 12143 12149 12157 12161 12163 12197 12203 12211 12227 12239 12241 12251 12253 12263 12269 12277 12281 12289 12301 12323 12329 12343 12347 12373 12377 12379 12391 12401 12409 12413 12421 12433 12437 12451 12457 12473 12479 12487 12491 12497 12503 12511 12517 12527 12539 12541 12547 12553 12569 12577 12583 12589 12601 12611 12613 12619 12637 12641 12647 12653 12659 12671 12689 12697 12703 12713 12721 12739 12743 12757 12763 12781 12791 12799 12809 12821 12823 12829 12841 12853 12889 12893 12899 12907 12911 12917 12919 12923 12941 12953 12959 12967 12973 12979 12983 13001 13003 13007 13009 13033 13037 13043 13049 13063 13093 13099 13103 13109 13121 13127 13147 13151 13159 13163 13171 13177 13183 13187 13217 13219 13229 13241 13249 13259 13267 13291 13297 13309 13313 13327 13331 13337 13339 13367 13381 13397 13399 13411 13417 13421 13441 13451 13457 13463 13469 13477 13487 13499 13513 13523 13537 13553 13567 13577 13591 13597 13613 13619 13627 13633 13649 13669 13679 13681 13687 13691 13693 13697 13709 13711 13721 13723 13729 13751 13757 13759 13763 13781 13789 13799 13807 13829 13831 13841 13859 13873 13877 13879 13883 13901 13903 13907 13913 13921 13931 13933 13963 13967 13997 13999 14009 14011 14029 14033 14051 14057 14071 14081 14083 14087 14107 14143 14149 14153 14159 14173 14177 14197 14207 14221 14243 14249 14251 14281 14293 14303 14321 14323 14327 14341 14347 14369 14387 14389 14401 14407 14411 14419 14423 14431 14437 14447 14449 14461 14479 14489 14503 14519 14533 14537 14543 14549 14551 14557 14561 14563 14591 14593 14621 14627 14629 14633 14639 14653 14657 14669 14683 14699 14713 14717 14723 14731 14737 14741 14747 14753 14759 14767 14771 14779 14783 14797 14813 14821 14827 14831 14843 14851 14867 14869 14879 14887 14891 14897 14923 14929 14939 14947 14951 14957 14969 14983 15013 15017 15031 15053 15061 15073 15077 15083 15091 15101 15107 15121 15131 15137 15139 15149 15161 15173 15187 15193 15199 15217 15227 15233 15241 15259 15263 15269 15271 15277 15287 15289 15299 15307 15313 15319 15329 15331 15349 15359 15361 15373 15377 15383 15391 15401 15413 15427 15439 15443 15451 15461 15467 15473 15493 15497 15511 15527 15541 15551 15559 15569 15581 15583 15601 15607 15619 15629 15641 15643 15647 15649 15661 15667 15671 15679 15683 15727 15731 15733 15737 15739 15749 15761 15767 15773 15787 15791 15797 15803 15809 15817 15823 15859 15877 15881 15887 15889 15901 15907 15913 15919 15923 15937 15959 15971 15973 15991 16001 16007 16033 16057 16061 16063 16067 16069 16073 16087 16091 16097 16103 16111 16127 16139 16141 16183 16187 16189 16193 16217 16223 16229 16231 16249 16253 16267 16273 16301 16319 16333 16339 16349 16361 16363 16369 16381 16411 16417 16421 16427 16433 16447 16451 16453 16477 16481 16487 16493 16519 16529 16547 16553 16561 16567 16573 16603 16607 16619 16631 16633 16649 16651 16657 16661 16673 16691 16693 16699 16703 16729 16741 16747 16759 16763 16787 16811 16823 16829 16831 16843 16871 16879 16883 16889 16901 16903 16921 16927 16931 16937 16943 16963 16979 16981 16987 16993 17011 17021 17027 17029 17033 17041 17047 17053 17077 17093 17099 17107 17117 17123 17137 17159 17167 17183 17189 17191 17203 17207 17209 17231 17239 17257 17291 17293 17299 17317 17321 17327 17333 17341 17351 17359 17377 17383 17387 17389 17393 17401 17417 17419 17431 17443 17449 17467 17471 17477 17483 17489 17491 17497 17509 17519 17539 17551 17569 17573 17579 17581 17597 17599 17609 17623 17627 17657 17659 17669 17681 17683 17707 17713 17729 17737 17747 17749 17761 17783 17789 17791 17807 17827 17837 17839 17851 17863 17881 17891 17903 17909 17911 17921 17923 17929 17939 17957 17959 17971 17977 17981 17987 17989 18013 18041 18043 18047 18049 18059 18061 18077 18089 18097 18119 18121 18127 18131 18133 18143 18149 18169 18181 18191 18199 18211 18217 18223 18229 18233 18251 18253 18257 18269 18287 18289 18301 18307 18311 18313 18329 18341 18353 18367 18371 18379 18397 18401 18413 18427 18433 18439 18443 18451 18457 18461 18481 18493 18503 18517 18521 18523 18539 18541 18553 18583 18587 18593 18617 18637 18661 18671 18679 18691 18701 18713 18719 18731 18743 18749 18757 18773 18787 18793 18797 18803 18839 18859 18869 18899 18911 18913 18917 18919 18947 18959 18973 18979 19001 19009 19013 19031 19037 19051 19069 19073 19079 19081 19087 19121 19139 19141 19157 19163 19181 19183 19207 19211 19213 19219 19231 19237 19249 19259 19267 19273 19289 19301 19309 19319 19333 19373 19379 19381 19387 19391 19403 19417 19421 19423 19427 19429 19433 19441 19447 19457 19463 19469 19471 19477 19483 19489 19501 19507 19531 19541 19543 19553 19559 19571 19577 19583 19597 19603 19609 19661 19681 19687 19697 19699 19709 19717 19727 19739 19751 19753 19759 19763 19777 19793 19801 19813 19819 19841 19843 19853 19861 19867 19889 19891 19913 19919 19927 19937 19949 19961 19963 19973 19979 19991 19993 19997 20011 20021 20023 20029 20047 20051 20063 20071 20089 20101 20107 20113 20117 20123 20129 20143 20147 20149 20161 20173 20177 20183 20201 20219 20231 20233 20249 20261 20269 20287 20297 20323 20327 20333 20341 20347 20353 20357 20359 20369 20389 20393 20399 20407 20411 20431 20441 20443 20477 20479 20483 20507 20509 20521 20533 20543 20549 20551 20563 20593 20599 20611 20627 20639 20641 20663 20681 20693 20707 20717 20719 20731 20743 20747 20749 20753 20759 20771 20773 20789 20807 20809 20849 20857 20873 20879 20887 20897 20899 20903 20921 20929 20939 20947 20959 20963 20981 20983 21001 21011 21013 21017 21019 21023 21031 21059 21061 21067 21089 21101 21107 21121 21139 21143 21149 21157 21163 21169 21179 21187 21191 21193 21211 21221 21227 21247 21269 21277 21283 21313 21317 21319 21323 21341 21347 21377 21379 21383 21391 21397 21401 21407 21419 21433 21467 21481 21487 21491 21493 21499 21503 21517 21521 21523 21529 21557 21559 21563 21569 21577 21587 21589 21599 21601 21611 21613 21617 21647 21649 21661 21673 21683 21701 21713 21727 21737 21739 21751 21757 21767 21773 21787 21799 21803 21817 21821 21839 21841 21851 21859 21863 21871 21881 21893 21911 21929 21937 21943 21961 21977 21991 21997 22003 22013 22027 22031 22037 22039 22051 22063 22067 22073 22079 22091 22093 22109 22111 22123 22129 22133 22147 22153 22157 22159 22171 22189 22193 22229 22247 22259 22271 22273 22277 22279 22283 22291 22303 22307 22343 22349 22367 22369 22381 22391 22397 22409 22433 22441 22447 22453 22469 22481 22483 22501 22511 22531 22541 22543 22549 22567 22571 22573 22613 22619 22621 22637 22639 22643 22651 22669 22679 22691 22697 22699 22709 22717 22721 22727 22739 22741 22751 22769 22777 22783 22787 22807 22811 22817 22853 22859 22861 22871 22877 22901 22907 22921 22937 22943 22961 22963 22973 22993 23003 23011 23017 23021 23027 23029 23039 23041 23053 23057 23059 23063 23071 23081 23087 23099 23117 23131 23143 23159 23167 23173 23189 23197 23201 23203 23209 23227 23251 23269 23279 23291 23293 23297 23311 23321 23327 23333 23339 23357 23369 23371 23399 23417 23431 23447 23459 23473 23497 23509 23531 23537 23539 23549 23557 23561 23563 23567 23581 23593 23599 23603 23609 23623 23627 23629 23633 23663 23669 23671 23677 23687 23689 23719 23741 23743 23747 23753 23761 23767 23773 23789 23801 23813 23819 23827 23831 23833 23857 23869 23873 23879 23887 23893 23899 23909 23911 23917 23929 23957 23971 23977 23981 23993 24001 24007 24019 24023 24029 24043 24049 24061 24071 24077 24083 24091 24097 24103 24107 24109 24113 24121 24133 24137 24151 24169 24179 24181 24197 24203 24223 24229 24239 24247 24251 24281 24317 24329 24337 24359 24371 24373 24379 24391 24407 24413 24419 24421 24439 24443 24469 24473 24481 24499 24509 24517 24527 24533 24547 24551 24571 24593 24611 24623 24631 24659 24671 24677 24683 24691 24697 24709 24733 24749 24763 24767 24781 24793 24799 24809 24821 24841 24847 24851 24859 24877 24889 24907 24917 24919 24923 24943 24953 24967 24971 24977 24979 24989 25013 25031 25033 25037 25057 25073 25087 25097 25111 25117 25121 25127 25147 25153 25163 25169 25171 25183 25189 25219 25229 25237 25243 25247 25253 25261 25301 25303 25307 25309 25321 25339 25343 25349 25357 25367 25373 25391 25409 25411 25423 25439 25447 25453 25457 25463 25469 25471 25523 25537 25541 25561 25577 25579 25583 25589 25601 25603 25609 25621 25633 25639 25643 25657 25667 25673 25679 25693 25703 25717 25733 25741 25747 25759 25763 25771 25793 25799 25801 25819 25841 25847 25849 25867 25873 25889 25903 25913 25919 25931 25933 25939 25943 25951 25969 25981 25997 25999 26003 26017 26021 26029 26041 26053 26083 26099 26107 26111 26113 26119 26141 26153 26161 26171 26177 26183 26189 26203 26209 26227 26237 26249 26251 26261 26263 26267 26293 26297 26309 26317 26321 26339 26347 26357 26371 26387 26393 26399 26407 26417 26423 26431 26437 26449 26459 26479 26489 26497 26501 26513 26539 26557 26561 26573 26591 26597 26627 26633 26641 26647 26669 26681 26683 26687 26693 26699 26701 26711 26713 26717 26723 26729 26731 26737 26759 26777 26783 26801 26813 26821 26833 26839 26849 26861 26863 26879 26881 26891 26893 26903 26921 26927 26947 26951 26953 26959 26981 26987 26993 27011 27017 27031 27043 27059 27061 27067 27073 27077 27091 27103 27107 27109 27127 27143 27179 27191 27197 27211 27239 27241 27253 27259 27271 27277 27281 27283 27299 27329 27337 27361 27367 27397 27407 27409 27427 27431 27437 27449 27457 27479 27481 27487 27509 27527 27529 27539 27541 27551 27581 27583 27611 27617 27631 27647 27653 27673 27689 27691 27697 27701 27733 27737 27739 27743 27749 27751 27763 27767 27773 27779 27791 27793 27799 27803 27809 27817 27823 27827 27847 27851 27883 27893 27901 27917 27919 27941 27943 27947 27953 27961 27967 27983 27997 28001 28019 28027 28031 28051 28057 28069 28081 28087 28097 28099 28109 28111 28123 28151 28163 28181 28183 28201 28211 28219 28229 28277 28279 28283 28289 28297 28307 28309 28319 28349 28351 28387 28393 28403 28409 28411 28429 28433 28439 28447 28463 28477 28493 28499 28513 28517 28537 28541 28547 28549 28559 28571 28573 28579 28591 28597 28603 28607 28619 28621 28627 28631 28643 28649 28657 28661 28663 28669 28687 28697 28703 28711 28723 28729 28751 28753 28759 28771 28789 28793 28807 28813 28817 28837 28843 28859 28867 28871 28879 28901 28909 28921 28927 28933 28949 28961 28979 29009 29017 29021 29023 29027 29033 29059 29063 29077 29101 29123 29129 29131 29137 29147 29153 29167 29173 29179 29191 29201 29207 29209 29221 29231 29243 29251 29269 29287 29297 29303 29311 29327 29333 29339 29347 29363 29383 29387 29389 29399 29401 29411 29423 29429 29437 29443 29453 29473 29483 29501 29527 29531 29537 29567 29569 29573 29581 29587 29599 29611 29629 29633 29641 29663 29669 29671 29683 29717 29723 29741 29753 29759 29761 29789 29803 29819 29833 29837 29851 29863 29867 29873 29879 29881 29917 29921 29927 29947 29959 29983 29989\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Large N: is your algorithm fast enough?"
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M6",
+  "title": "Functions",
+  "icon": "🧩",
+  "description": "Split programs into reusable, testable pieces.",
+  "topics": [
+   "declaration",
+   "parameters",
+   "return values"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M6.1",
+    "title": "Square Function",
+    "difficulty": "easy",
+    "statement": "Write a function `int square(int x)` that returns `x * x`. In `main`, read an integer and print its square using your function.",
+    "concept": "A **function** has a return type, a name, parameters and a body:\n\n```c\nint twice(int x) {      /* definition */\n    return 2 * x;\n}\n\nint main(void) {\n    printf(\"%d\\n\", twice(21));   /* call */\n}\n```\nA function must be **declared before** it is used - define it above `main`, or write a\n**prototype** `int twice(int x);` at the top.",
+    "objectives": [
+     "Define a function",
+     "Pass a parameter",
+     "Return a value"
+    ],
+    "constraints": [
+     "-40 000 ≤ x ≤ 40 000"
+    ],
+    "hints": [
+     "int square(int x) { return x * x; }",
+     "printf(\"%d\\n\", square(n));"
+    ],
+    "starter_code": "#include <stdio.h>\n\n/* write square() here */\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint square(int x) {\n    return x * x;\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d\\n\", square(n));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "25\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-3",
+      "expected": "9\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "40000",
+      "expected": "1600000000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1",
+      "expected": "1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M6.2",
+    "title": "Maximum of Three",
+    "difficulty": "easy",
+    "statement": "Write `int max2(int a, int b)` returning the larger value, then `int max3(int a, int b, int c)`\nthat **uses max2**. Read three integers and print the maximum.",
+    "concept": "Functions can call other functions. Building small functions and **composing** them is the\nheart of good program design: `max3(a, b, c)` is just `max2(max2(a, b), c)`.",
+    "objectives": [
+     "Compose functions",
+     "Reuse code instead of copying it"
+    ],
+    "constraints": [
+     "-10^9 ≤ a, b, c ≤ 10^9"
+    ],
+    "hints": [
+     "max2: return a > b ? a : b;",
+     "max3: return max2(max2(a, b), c);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint max2(int a, int b) {\n    /* TODO */\n}\n\nint max3(int a, int b, int c) {\n    /* TODO */\n}\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    printf(\"%d\\n\", max3(a, b, c));\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint max2(int a, int b) { return a > b ? a : b; }\nint max3(int a, int b, int c) { return max2(max2(a, b), c); }\n\nint main(void) {\n    int a, b, c;\n    scanf(\"%d %d %d\", &a, &b, &c);\n    printf(\"%d\\n\", max3(a, b, c));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3 9 4",
+      "expected": "9\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-1 -5 -3",
+      "expected": "-1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "7 7 7",
+      "expected": "7\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1 2 3",
+      "expected": "3\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1000000000 -1000000000 0",
+      "expected": "1000000000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M6.3",
+    "title": "Factorial",
+    "difficulty": "medium",
+    "statement": "Write `long long factorial(int n)` and print `n! = <value>` for the number read.\nRecall `0! = 1` and `n! = 1 × 2 × ... × n`.",
+    "concept": "Functions can contain loops, local variables and multiple `return` statements.\n`n!` grows very fast: `20!` already needs a 64-bit `long long` (`%lld`).\n\nA function can also call **itself** (recursion):\n```c\nlong long fact(int n) { return n <= 1 ? 1 : n * fact(n - 1); }\n```",
+    "objectives": [
+     "Return a long long",
+     "Use a loop or recursion inside a function"
+    ],
+    "constraints": [
+     "0 ≤ n ≤ 20"
+    ],
+    "hints": [
+     "Start with result = 1 and multiply.",
+     "printf(\"%d! = %lld\\n\", n, factorial(n));"
+    ],
+    "starter_code": "#include <stdio.h>\n\nlong long factorial(int n) {\n    /* TODO */\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nlong long factorial(int n) {\n    long long r = 1;\n    for (int i = 2; i <= n; i++) r *= i;\n    return r;\n}\n\nint main(void) {\n    int n;\n    scanf(\"%d\", &n);\n    printf(\"%d! = %lld\\n\", n, factorial(n));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "5! = 120\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "0",
+      "expected": "0! = 1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "1",
+      "expected": "1! = 1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "10",
+      "expected": "10! = 3628800\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "20",
+      "expected": "20! = 2432902008176640000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M6.4",
+    "title": "Power Function",
+    "difficulty": "medium",
+    "statement": "Write `double power(double base, int exp)` **without** using `pow()`. The exponent may be negative\n(`2^-2 = 0.25`). Read a base and an exponent and print the result with 4 decimals.",
+    "concept": "Parameters are **copies** of the arguments: modifying `exp` inside the function does not change\nthe caller's variable. That makes it safe to write `if (exp < 0) { base = 1 / base; exp = -exp; }`.",
+    "objectives": [
+     "Handle special cases in a function",
+     "Understand pass-by-value"
+    ],
+    "constraints": [
+     "-100 ≤ base ≤ 100",
+     "-10 ≤ exp ≤ 10",
+     "base ≠ 0 when exp < 0"
+    ],
+    "hints": [
+     "x^-n = 1 / x^n",
+     "Any number to the power 0 is 1."
+    ],
+    "starter_code": "#include <stdio.h>\n\ndouble power(double base, int exp) {\n    /* TODO */\n}\n\nint main(void) {\n    double b;\n    int e;\n    scanf(\"%lf %d\", &b, &e);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\ndouble power(double base, int exp) {\n    double r = 1.0;\n    if (exp < 0) { base = 1.0 / base; exp = -exp; }\n    for (int i = 0; i < exp; i++) r *= base;\n    return r;\n}\n\nint main(void) {\n    double b;\n    int e;\n    scanf(\"%lf %d\", &b, &e);\n    printf(\"%.4f\\n\", power(b, e));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "2 10",
+      "expected": "1024.0000\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "2 -2",
+      "expected": "0.2500\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "5 0",
+      "expected": "1.0000\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "-3 3",
+      "expected": "-27.0000\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1.5 2",
+      "expected": "2.2500\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "10 -3",
+      "expected": "0.0010\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M6.5",
+    "title": "GCD and LCM",
+    "difficulty": "hard",
+    "statement": "Write `int gcd(int a, int b)` (Euclid's algorithm) and `long long lcm(int a, int b)` that uses `gcd`.\nRead two positive integers and display:\n\n```\nGCD: <value>\nLCM: <value>\n```",
+    "concept": "**Euclid's algorithm**: `gcd(a, b) = gcd(b, a % b)` and `gcd(a, 0) = a`.\n\n```c\nwhile (b != 0) { int t = a % b; a = b; b = t; }\n```\nThen `lcm(a, b) = a / gcd(a, b) * b` - dividing **first** avoids overflow.",
+    "objectives": [
+     "Implement a classic algorithm",
+     "Build one function on top of another",
+     "Avoid overflow"
+    ],
+    "constraints": [
+     "1 ≤ a, b ≤ 10^9"
+    ],
+    "hints": [
+     "Use a while loop for gcd.",
+     "lcm can exceed int: return long long.",
+     "Compute (long long)a / gcd(a, b) * b."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    /* TODO */\n}\n\nlong long lcm(int a, int b) {\n    /* TODO */\n}\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint gcd(int a, int b) {\n    while (b != 0) { int t = a % b; a = b; b = t; }\n    return a;\n}\n\nlong long lcm(int a, int b) {\n    return (long long)a / gcd(a, b) * b;\n}\n\nint main(void) {\n    int a, b;\n    scanf(\"%d %d\", &a, &b);\n    printf(\"GCD: %d\\n\", gcd(a, b));\n    printf(\"LCM: %lld\\n\", lcm(a, b));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "12 18",
+      "expected": "GCD: 6\nLCM: 36\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "7 13",
+      "expected": "GCD: 1\nLCM: 91\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "100 100",
+      "expected": "GCD: 100\nLCM: 100\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1 999999937",
+      "expected": "GCD: 1\nLCM: 999999937\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "1000000000 999999999",
+      "expected": "GCD: 1\nLCM: 999999999000000000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "The LCM overflows an int: use long long."
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M7",
+  "title": "Arrays",
+  "icon": "📊",
+  "description": "Store and process collections of values.",
+  "topics": [
+   "1D arrays",
+   "iteration"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M7.1",
+    "title": "Reverse an Array",
+    "difficulty": "easy",
+    "statement": "Read `n` then `n` integers. Display them in reverse order on one line, separated by spaces.",
+    "concept": "An **array** stores several values of the same type in consecutive memory cells:\n\n```c\nint a[100];          /* 100 ints: a[0] ... a[99] */\nfor (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n```\nIndexes start at **0** and end at **size - 1**. Accessing outside is undefined behaviour!",
+    "objectives": [
+     "Declare an array",
+     "Fill it with a loop",
+     "Traverse it backwards"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 100"
+    ],
+    "hints": [
+     "for (int i = n - 1; i >= 0; i--)"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int i = n - 1; i >= 0; i--) {\n        printf(\"%d\", a[i]);\n        if (i > 0) printf(\" \");\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5\n1 2 3 4 5",
+      "expected": "5 4 3 2 1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\n42",
+      "expected": "42\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "3\n-1 0 1",
+      "expected": "1 0 -1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "6\n9 9 8 8 7 7",
+      "expected": "7 7 8 8 9 9\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M7.2",
+    "title": "Sum and Average",
+    "difficulty": "easy",
+    "statement": "Read `n` then `n` integers. Display `Sum: <s>` and `Average: <a>` (2 decimals).",
+    "concept": "Traversing an array with an accumulator is the most common array pattern.\nRemember: `sum / n` with two ints is an integer division - cast: `(double)sum / n`.",
+    "objectives": [
+     "Accumulate over an array",
+     "Compute an average correctly"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 1000",
+     "-10^6 ≤ values ≤ 10^6"
+    ],
+    "hints": [
+     "long long sum = 0;",
+     "printf(\"Average: %.2f\\n\", (double)sum / n);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    long long sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) { scanf(\"%d\", &a[i]); sum += a[i]; }\n    printf(\"Sum: %lld\\n\", sum);\n    printf(\"Average: %.2f\\n\", (double)sum / n);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "4\n1 2 3 4",
+      "expected": "Sum: 10\nAverage: 2.50\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "3\n10 20 25",
+      "expected": "Sum: 55\nAverage: 18.33\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "1\n-7",
+      "expected": "Sum: -7\nAverage: -7.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "5\n1000000 1000000 1000000 1000000 1000000",
+      "expected": "Sum: 5000000\nAverage: 1000000.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "3\n-1 -2 2",
+      "expected": "Sum: -1\nAverage: -0.33\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M7.3",
+    "title": "Minimum and Maximum",
+    "difficulty": "medium",
+    "statement": "Read `n` then `n` integers. Display the minimum and maximum with the index of their\n**first** occurrence:\n\n```\nMin: <value> at index <i>\nMax: <value> at index <j>\n```",
+    "concept": "To find an extreme value, start with the **first element** as the current best (not 0! all values\nmay be negative) and update it while traversing. Remember the index too.",
+    "objectives": [
+     "Search an array",
+     "Track both a value and a position"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 1000",
+     "|values| ≤ 10^9"
+    ],
+    "hints": [
+     "int min = a[0], imin = 0;",
+     "Use strict comparison (<) to keep the first occurrence."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    int imin = 0, imax = 0;\n    for (int i = 1; i < n; i++) {\n        if (a[i] < a[imin]) imin = i;\n        if (a[i] > a[imax]) imax = i;\n    }\n    printf(\"Min: %d at index %d\\n\", a[imin], imin);\n    printf(\"Max: %d at index %d\\n\", a[imax], imax);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5\n4 2 9 2 7",
+      "expected": "Min: 2 at index 1\nMax: 9 at index 2\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\n5",
+      "expected": "Min: 5 at index 0\nMax: 5 at index 0\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "4\n-5 -2 -9 -1",
+      "expected": "Min: -9 at index 2\nMax: -1 at index 3\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "All values negative: don't start min/max at 0."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "6\n3 3 3 3 3 3",
+      "expected": "Min: 3 at index 0\nMax: 3 at index 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Ties: keep the FIRST occurrence."
+     },
+     {
+      "name": "Hidden 3",
+      "input": "5\n0 -1000000000 1000000000 5 1000000000",
+      "expected": "Min: -1000000000 at index 1\nMax: 1000000000 at index 2\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M7.4",
+    "title": "Second Largest",
+    "difficulty": "medium",
+    "statement": "Read `n` then `n` integers. Display the second largest **distinct** value, or `None` if it does not exist.",
+    "concept": "Some problems need to remember **two** best values during a single traversal.\nThink carefully about duplicates and about how to represent \"no value yet\" (a flag variable helps).",
+    "objectives": [
+     "Maintain several running values",
+     "Handle duplicates and missing answers"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 1000",
+     "|values| ≤ 10^9"
+    ],
+    "hints": [
+     "Track largest and second; update both when a new maximum appears.",
+     "Ignore values equal to the current largest.",
+     "Use a flag has_second instead of a magic value."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    int first = a[0], second = 0, has_second = 0;\n    for (int i = 1; i < n; i++) {\n        if (a[i] > first) { second = first; has_second = 1; first = a[i]; }\n        else if (a[i] < first && (!has_second || a[i] > second)) { second = a[i]; has_second = 1; }\n    }\n    if (has_second) printf(\"%d\\n\", second);\n    else printf(\"None\\n\");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5\n4 9 2 9 7",
+      "expected": "7\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "3\n5 5 5",
+      "expected": "None\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "1\n8",
+      "expected": "None\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "4\n-3 -1 -2 -1",
+      "expected": "-2\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "5\n1 2 3 4 5",
+      "expected": "4\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M7.5",
+    "title": "Bubble Sort",
+    "difficulty": "hard",
+    "statement": "Read `n` then `n` integers. Sort them in **ascending** order with bubble sort and display the sorted\narray on one line, then `Swaps: <k>` where `k` is the number of swaps performed.",
+    "concept": "**Bubble sort** repeatedly walks through the array and swaps neighbours that are in the wrong order.\nAfter pass `i`, the `i` largest elements are at the end:\n\n```c\nfor (i = 0; i < n - 1; i++)\n    for (j = 0; j < n - 1 - i; j++)\n        if (a[j] > a[j + 1]) { swap a[j] and a[j+1] }\n```\nThe number of swaps equals the number of **inversions** - it does not depend on the details of your loop\nas long as you only swap out-of-order neighbours.",
+    "objectives": [
+     "Implement a sorting algorithm",
+     "Swap values with a temporary variable",
+     "Count operations"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 1000"
+    ],
+    "hints": [
+     "int tmp = a[j]; a[j] = a[j+1]; a[j+1] = tmp;",
+     "Increment a counter at each swap.",
+     "Only swap when a[j] > a[j+1] (strictly), equal values must not be swapped."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000], swaps = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    for (int i = 0; i < n - 1; i++)\n        for (int j = 0; j < n - 1 - i; j++)\n            if (a[j] > a[j + 1]) {\n                int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n                swaps++;\n            }\n    for (int i = 0; i < n; i++) printf(i ? \" %d\" : \"%d\", a[i]);\n    printf(\"\\nSwaps: %d\\n\", swaps);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5\n5 1 4 2 8",
+      "expected": "1 2 4 5 8\nSwaps: 4\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "3\n1 2 3",
+      "expected": "1 2 3\nSwaps: 0\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "4\n4 3 2 1",
+      "expected": "1 2 3 4\nSwaps: 6\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "1\n7",
+      "expected": "7\nSwaps: 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "6\n3 -1 3 0 -1 2",
+      "expected": "-1 -1 0 2 3 3\nSwaps: 8\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M8",
+  "title": "Strings",
+  "icon": "🔤",
+  "description": "Manipulate text: arrays of characters ending with '\\0'.",
+  "topics": [
+   "string manipulation",
+   "common library functions"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M8.1",
+    "title": "String Length",
+    "difficulty": "easy",
+    "statement": "Read a full line of text (it may contain spaces) and display its number of characters (without the newline).",
+    "concept": "A C **string** is an array of `char` terminated by the special character `'\\0'`.\n\n`fgets(line, size, stdin)` reads a whole line **including** the `'\\n'`. Remove it with:\n```c\nline[strcspn(line, \"\\n\")] = '\\0';\n```\n`strlen(s)` (from `<string.h>`) counts the characters before `'\\0'`.",
+    "objectives": [
+     "Read a line with fgets",
+     "Use strlen",
+     "Understand the '\\0' terminator"
+    ],
+    "constraints": [
+     "Line length ≤ 200"
+    ],
+    "hints": [
+     "char line[256]; fgets(line, sizeof line, stdin);",
+     "Remove the trailing newline before calling strlen."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[256];\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[256];\n    if (!fgets(line, sizeof line, stdin)) line[0] = '\\0';\n    line[strcspn(line, \"\\r\\n\")] = '\\0';\n    printf(\"%zu\\n\", strlen(line));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "hello",
+      "expected": "5\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "Hello World",
+      "expected": "11\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "a",
+      "expected": "1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "C programming is fun!",
+      "expected": "21\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "   spaces   ",
+      "expected": "12\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M8.2",
+    "title": "Uppercase Converter",
+    "difficulty": "easy",
+    "statement": "Read a line and display it converted to UPPERCASE. Non-letters stay unchanged.",
+    "concept": "`<ctype.h>` provides character helpers: `toupper`, `tolower`, `isalpha`, `isdigit`, `isspace`...\n\nLoop until the terminator:\n```c\nfor (int i = 0; s[i] != '\\0'; i++) s[i] = toupper((unsigned char)s[i]);\n```",
+    "objectives": [
+     "Traverse a string until '\\0'",
+     "Use ctype.h functions"
+    ],
+    "constraints": [
+     "Line length ≤ 200"
+    ],
+    "hints": [
+     "#include <ctype.h>",
+     "Modify the characters in place, then print the string."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[256];\n    if (!fgets(s, sizeof s, stdin)) s[0] = '\\0';\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n    for (int i = 0; s[i]; i++) s[i] = (char)toupper((unsigned char)s[i]);\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "hello world",
+      "expected": "HELLO WORLD\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "C is Fun 123!",
+      "expected": "C IS FUN 123!\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "ALREADY",
+      "expected": "ALREADY\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "x",
+      "expected": "X\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "mIxEd CaSe?",
+      "expected": "MIXED CASE?\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M8.3",
+    "title": "Palindrome Check",
+    "difficulty": "medium",
+    "statement": "Read one word and display `<word> is a palindrome` or `<word> is not a palindrome`.\nThe comparison ignores case (`Level` is a palindrome).",
+    "concept": "Compare characters from both ends moving towards the middle:\n\n```c\nint i = 0, j = strlen(s) - 1;\nwhile (i < j) { if (s[i] != s[j]) ...; i++; j--; }\n```\nUse `tolower` to ignore case - but print the word as it was typed.",
+    "objectives": [
+     "Use two indexes",
+     "Compare characters case-insensitively"
+    ],
+    "constraints": [
+     "1 ≤ word length ≤ 100, letters only"
+    ],
+    "hints": [
+     "scanf(\"%100s\", word) reads one word.",
+     "Compare tolower(s[i]) and tolower(s[j])."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char word[128];\n    scanf(\"%127s\", word);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char w[128];\n    scanf(\"%127s\", w);\n    int i = 0, j = (int)strlen(w) - 1, ok = 1;\n    while (i < j) {\n        if (tolower((unsigned char)w[i]) != tolower((unsigned char)w[j])) { ok = 0; break; }\n        i++; j--;\n    }\n    printf(\"%s is %sa palindrome\\n\", w, ok ? \"\" : \"not \");\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "racecar",
+      "expected": "racecar is a palindrome\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "hello",
+      "expected": "hello is not a palindrome\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "Level",
+      "expected": "Level is a palindrome\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "a",
+      "expected": "a is a palindrome\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "ab",
+      "expected": "ab is not a palindrome\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 4",
+      "input": "Abba",
+      "expected": "Abba is a palindrome\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M8.4",
+    "title": "Vowels and Words",
+    "difficulty": "medium",
+    "statement": "Read a line and display:\n```\nVowels: <number of vowels a e i o u, any case>\nWords: <number of words>\n```\nWords are separated by one or more spaces; the line may start or end with spaces.",
+    "concept": "Counting words = counting **transitions** from a space to a non-space character.\nKeep a variable `in_word` that remembers whether the previous character was part of a word.",
+    "objectives": [
+     "Process a string character by character",
+     "Use a state variable"
+    ],
+    "constraints": [
+     "Line length ≤ 200"
+    ],
+    "hints": [
+     "strchr(\"aeiouAEIOU\", c) returns non-NULL if c is a vowel (check c != '\\0').",
+     "A new word starts when c is not a space and in_word == 0."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char line[256];\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    char s[256];\n    if (!fgets(s, sizeof s, stdin)) s[0] = '\\0';\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n    int vowels = 0, words = 0, in_word = 0;\n    for (int i = 0; s[i]; i++) {\n        char c = (char)tolower((unsigned char)s[i]);\n        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') vowels++;\n        if (isspace((unsigned char)s[i])) in_word = 0;\n        else if (!in_word) { in_word = 1; words++; }\n    }\n    printf(\"Vowels: %d\\nWords: %d\\n\", vowels, words);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "Hello World",
+      "expected": "Vowels: 3\nWords: 2\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "The quick brown fox",
+      "expected": "Vowels: 5\nWords: 4\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "   leading and   multiple   spaces  ",
+      "expected": "Vowels: 9\nWords: 4\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "rhythm",
+      "expected": "Vowels: 0\nWords: 1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "A E I O U",
+      "expected": "Vowels: 5\nWords: 5\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M8.5",
+    "title": "Caesar Cipher",
+    "difficulty": "hard",
+    "statement": "Read an integer shift `k` and then a line of text. Encrypt the text with the Caesar cipher: every letter\nis shifted `k` positions in the alphabet (wrapping around), keeping its case. Other characters are unchanged.\n`k` may be negative or larger than 26.",
+    "concept": "Letters are consecutive integers, so `c - 'a'` gives the position (0-25) of a lowercase letter.\nShift with modular arithmetic: `((pos + k) % 26 + 26) % 26` - the `+ 26` fixes negative remainders.\n\nAfter `scanf(\"%d\", &k)` the newline is still in the input: consume it (e.g. `getchar()`) before `fgets`.",
+    "objectives": [
+     "Use character arithmetic",
+     "Handle negative modulo",
+     "Mix scanf and fgets"
+    ],
+    "constraints": [
+     "-1000 ≤ k ≤ 1000",
+     "Line length ≤ 200"
+    ],
+    "hints": [
+     "Normalise k first: k = ((k % 26) + 26) % 26;",
+     "Lowercase: 'a' + (c - 'a' + k) % 26",
+     "Don't forget the newline left by scanf."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    int k;\n    char line[256];\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <string.h>\n#include <ctype.h>\n\nint main(void) {\n    int k;\n    char s[256];\n    scanf(\"%d\", &k);\n    getchar();\n    if (!fgets(s, sizeof s, stdin)) s[0] = '\\0';\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n    k = ((k % 26) + 26) % 26;\n    for (int i = 0; s[i]; i++) {\n        if (s[i] >= 'a' && s[i] <= 'z') s[i] = (char)('a' + (s[i] - 'a' + k) % 26);\n        else if (s[i] >= 'A' && s[i] <= 'Z') s[i] = (char)('A' + (s[i] - 'A' + k) % 26);\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3\nHello, World!",
+      "expected": "Khoor, Zruog!\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\nxyz",
+      "expected": "yza\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "-3\nKhoor",
+      "expected": "Hello\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Negative shifts must wrap backwards."
+     },
+     {
+      "name": "Hidden 2",
+      "input": "26\nUnchanged text",
+      "expected": "Unchanged text\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "A shift of 26 changes nothing."
+     },
+     {
+      "name": "Hidden 3",
+      "input": "-1000\nAttack at Dawn 2025",
+      "expected": "Ohhoqy oh Rokb 2025\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": "Large negative shift."
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M9",
+  "title": "Pointers",
+  "icon": "🎯",
+  "description": "Work directly with memory addresses.",
+  "topics": [
+   "addresses",
+   "dereferencing"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M9.1",
+    "title": "Address and Value",
+    "difficulty": "easy",
+    "statement": "Read an integer `x`. Create a pointer `p` to `x`, display `Before: <x>`, then **through the pointer only**\ndouble the value (`*p = *p * 2`) and display `After: <x>` (printing `x` itself).",
+    "concept": "Every variable lives at an **address** in memory.\n\n```c\nint x = 5;\nint *p = &x;   /* p holds the address of x      */\n*p = 10;       /* dereference: change what p points to -> x is now 10 */\n```\n`&` = \"address of\", `*` = \"value at address\".",
+    "objectives": [
+     "Declare a pointer",
+     "Use & and *",
+     "Modify a variable through a pointer"
+    ],
+    "constraints": [
+     "-10^8 ≤ x ≤ 10^8"
+    ],
+    "hints": [
+     "int *p = &x;",
+     "Print x, not *p, to prove x really changed."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int x;\n    scanf(\"%d\", &x);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int x;\n    scanf(\"%d\", &x);\n    int *p = &x;\n    printf(\"Before: %d\\n\", x);\n    *p = *p * 2;\n    printf(\"After: %d\\n\", x);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5",
+      "expected": "Before: 5\nAfter: 10\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-21",
+      "expected": "Before: -21\nAfter: -42\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "0",
+      "expected": "Before: 0\nAfter: 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "100000000",
+      "expected": "Before: 100000000\nAfter: 200000000\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M9.2",
+    "title": "Swap with Pointers",
+    "difficulty": "easy",
+    "statement": "Write `void swap(int *a, int *b)` exchanging two integers. Read `x` and `y`, call `swap(&x, &y)` and display `x = <x>, y = <y>`.",
+    "concept": "C passes arguments **by value**: a function receives copies. To let a function modify the caller's\nvariables, pass their **addresses**:\n\n```c\nvoid reset(int *v) { *v = 0; }\nreset(&count);\n```",
+    "objectives": [
+     "Pass addresses to functions",
+     "Understand pass-by-value vs pass-by-pointer"
+    ],
+    "constraints": [
+     "|x|, |y| ≤ 10^9"
+    ],
+    "hints": [
+     "int tmp = *a; *a = *b; *b = tmp;"
+    ],
+    "starter_code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    /* TODO */\n}\n\nint main(void) {\n    int x, y;\n    scanf(\"%d %d\", &x, &y);\n    swap(&x, &y);\n    printf(\"x = %d, y = %d\\n\", x, y);\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nvoid swap(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}\n\nint main(void) {\n    int x, y;\n    scanf(\"%d %d\", &x, &y);\n    swap(&x, &y);\n    printf(\"x = %d, y = %d\\n\", x, y);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3 7",
+      "expected": "x = 7, y = 3\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "-1 1",
+      "expected": "x = 1, y = -1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "5 5",
+      "expected": "x = 5, y = 5\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "0 -1000000000",
+      "expected": "x = -1000000000, y = 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M9.3",
+    "title": "Min and Max via Pointers",
+    "difficulty": "medium",
+    "statement": "Write `void min_max(const int arr[], int n, int *min, int *max)` that stores the smallest and the largest\nvalue through the pointers. Read `n` and `n` integers and display `Min: <a>` and `Max: <b>`.",
+    "concept": "A function can only `return` one value, but it can \"return\" several through **output parameters**\n(pointers). This pattern is used everywhere in C (e.g. `scanf` itself!).",
+    "objectives": [
+     "Use output parameters",
+     "Pass arrays to functions"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 1000"
+    ],
+    "hints": [
+     "*min = *max = arr[0]; then loop from 1.",
+     "Call it with min_max(a, n, &mn, &mx);"
+    ],
+    "starter_code": "#include <stdio.h>\n\nvoid min_max(const int arr[], int n, int *min, int *max) {\n    /* TODO */\n}\n\nint main(void) {\n    int n, a[1000], mn, mx;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nvoid min_max(const int arr[], int n, int *min, int *max) {\n    *min = *max = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *min) *min = arr[i];\n        if (arr[i] > *max) *max = arr[i];\n    }\n}\n\nint main(void) {\n    int n, a[1000], mn, mx;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    min_max(a, n, &mn, &mx);\n    printf(\"Min: %d\\nMax: %d\\n\", mn, mx);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "5\n3 8 -2 7 4",
+      "expected": "Min: -2\nMax: 8\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\n9",
+      "expected": "Min: 9\nMax: 9\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "4\n-1 -9 -3 -4",
+      "expected": "Min: -9\nMax: -1\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "3\n0 0 0",
+      "expected": "Min: 0\nMax: 0\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M9.4",
+    "title": "Pointer Walk",
+    "difficulty": "medium",
+    "statement": "Read `n` and `n` integers into an array. Using **pointer arithmetic** (`*(p + i)` or `p++`), display the\nelements multiplied by 2 on one line, then `Sum: <s>` (sum of the original values).",
+    "concept": "An array name converts to a pointer to its first element: `int *p = a;`.\nThen `*(p + i)` is the same as `a[i]`, and `p++` moves to the next element\n(it advances by `sizeof(int)` bytes automatically).",
+    "objectives": [
+     "Understand pointer arithmetic",
+     "See the link between arrays and pointers"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 1000",
+     "|values| ≤ 10^6"
+    ],
+    "hints": [
+     "for (int *p = a; p < a + n; p++) ...",
+     "Accumulate *p in a long long."
+    ],
+    "starter_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nint main(void) {\n    int n, a[1000];\n    long long sum = 0;\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) scanf(\"%d\", a + i);\n    for (int *p = a; p < a + n; p++) {\n        printf(p == a ? \"%d\" : \" %d\", *p * 2);\n        sum += *p;\n    }\n    printf(\"\\nSum: %lld\\n\", sum);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "4\n1 2 3 4",
+      "expected": "2 4 6 8\nSum: 10\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\n-5",
+      "expected": "-10\nSum: -5\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "5\n10 -10 0 7 1000000",
+      "expected": "20 -20 0 14 2000000\nSum: 1000007\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "3\n2 2 2",
+      "expected": "4 4 4\nSum: 6\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M9.5",
+    "title": "Reverse the Words",
+    "difficulty": "hard",
+    "statement": "Read a line of words separated by single spaces and display the words in **reverse order**.\nImplement a helper `void reverse(char *start, char *end)` that reverses the characters between two pointers\n(inclusive) and use it twice: reverse the whole line, then reverse each word.",
+    "concept": "**Two-pointer technique**: one pointer at the beginning, one at the end, swap and move them towards each\nother. Reversing a whole sentence and then each word puts words in reverse order **in place**,\nwithout an extra array:\n\n`\"I love C\"` → `\"C evol I\"` → `\"C love I\"`",
+    "objectives": [
+     "Manipulate memory through char pointers",
+     "Apply the two-pointer technique",
+     "Work in place"
+    ],
+    "constraints": [
+     "1 ≤ line length ≤ 200",
+     "Words separated by single spaces, no leading/trailing spaces"
+    ],
+    "hints": [
+     "while (start < end) { char t = *start; *start++ = *end; *end-- = t; }",
+     "Find each word's end by scanning to the next space or '\\0'."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <string.h>\n\nvoid reverse(char *start, char *end) {\n    /* TODO */\n}\n\nint main(void) {\n    char s[256];\n    fgets(s, sizeof s, stdin);\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <string.h>\n\nvoid reverse(char *start, char *end) {\n    while (start < end) {\n        char t = *start;\n        *start++ = *end;\n        *end-- = t;\n    }\n}\n\nint main(void) {\n    char s[256];\n    if (!fgets(s, sizeof s, stdin)) s[0] = '\\0';\n    s[strcspn(s, \"\\r\\n\")] = '\\0';\n    size_t len = strlen(s);\n    if (len > 0) reverse(s, s + len - 1);\n    char *w = s;\n    while (*w) {\n        char *e = w;\n        while (*e && *e != ' ') e++;\n        reverse(w, e - 1);\n        w = *e ? e + 1 : e;\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "I love C",
+      "expected": "C love I\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "hello",
+      "expected": "hello\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "the quick brown fox jumps",
+      "expected": "jumps fox brown quick the\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "a b c d e",
+      "expected": "e d c b a\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 3",
+      "input": "Pointers are powerful tools",
+      "expected": "tools powerful are Pointers\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 5
+   }
+  ]
+ },
+ {
+  "code": "M10",
+  "title": "Structures",
+  "icon": "🏛️",
+  "description": "Group related data into your own types.",
+  "topics": [
+   "struct",
+   "nested structures"
+  ],
+  "language": "c",
+  "exercises": [
+   {
+    "code": "M10.1",
+    "title": "Point Distance",
+    "difficulty": "easy",
+    "statement": "Define `struct Point { double x, y; };`. Read two points (`x1 y1 x2 y2`) and display the distance between\nthem with 2 decimals.",
+    "concept": "A **struct** groups several variables (members) under one name:\n\n```c\nstruct Point { double x; double y; };\n\nstruct Point p = {1.0, 2.0};\np.x = 3.5;               /* access a member with . */\n```\n`sqrt` is in `<math.h>`; distance = √((x2-x1)² + (y2-y1)²).",
+    "objectives": [
+     "Define a struct",
+     "Access members with the dot operator"
+    ],
+    "constraints": [
+     "|coordinates| ≤ 10^4"
+    ],
+    "hints": [
+     "struct Point a, b; scanf(\"%lf %lf\", &a.x, &a.y);",
+     "#include <math.h> for sqrt."
+    ],
+    "starter_code": "#include <stdio.h>\n#include <math.h>\n\nstruct Point {\n    double x, y;\n};\n\nint main(void) {\n    struct Point a, b;\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n#include <math.h>\n\nstruct Point { double x, y; };\n\ndouble distance(struct Point a, struct Point b) {\n    double dx = b.x - a.x, dy = b.y - a.y;\n    return sqrt(dx * dx + dy * dy);\n}\n\nint main(void) {\n    struct Point a, b;\n    scanf(\"%lf %lf %lf %lf\", &a.x, &a.y, &b.x, &b.y);\n    printf(\"%.2f\\n\", distance(a, b));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "0 0 3 4",
+      "expected": "5.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1 1 1 1",
+      "expected": "0.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "-2 -3 4 5",
+      "expected": "10.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "0.5 0.5 1.5 2.5",
+      "expected": "2.24\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 1
+   },
+   {
+    "code": "M10.2",
+    "title": "Student Record",
+    "difficulty": "easy",
+    "statement": "Define a `struct Student` with a name (one word), an age (int) and a GPA (float).\nRead the three values and display `Name: <name> | Age: <age> | GPA: <gpa with 2 decimals>`.",
+    "concept": "Structs can contain arrays, such as a `char name[50]`. Reading into it uses no `&`:\n`scanf(\"%49s\", s.name);` because an array already converts to an address.\n\n`typedef` lets you omit the `struct` keyword:\n```c\ntypedef struct { char name[50]; int age; } Person;\nPerson p;\n```",
+    "objectives": [
+     "Mix member types",
+     "Use typedef",
+     "Read into struct members"
+    ],
+    "constraints": [
+     "Name ≤ 49 letters",
+     "0 ≤ GPA ≤ 4"
+    ],
+    "hints": [
+     "scanf(\"%49s %d %f\", s.name, &s.age, &s.gpa);"
+    ],
+    "starter_code": "#include <stdio.h>\n\ntypedef struct {\n    /* TODO: name, age, gpa */\n} Student;\n\nint main(void) {\n    Student s;\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\ntypedef struct {\n    char name[50];\n    int age;\n    float gpa;\n} Student;\n\nint main(void) {\n    Student s;\n    scanf(\"%49s %d %f\", s.name, &s.age, &s.gpa);\n    printf(\"Name: %s | Age: %d | GPA: %.2f\\n\", s.name, s.age, s.gpa);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "Marie 19 3.75",
+      "expected": "Name: Marie | Age: 19 | GPA: 3.75\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "Pierre 21 2.5",
+      "expected": "Name: Pierre | Age: 21 | GPA: 2.50\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "Daniel 18 4",
+      "expected": "Name: Daniel | Age: 18 | GPA: 4.00\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "Ana 30 0",
+      "expected": "Name: Ana | Age: 30 | GPA: 0.00\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 2
+   },
+   {
+    "code": "M10.3",
+    "title": "Rectangle with Nested Points",
+    "difficulty": "medium",
+    "statement": "Define `struct Point { int x, y; };` and `struct Rectangle { struct Point top_left; struct Point bottom_right; };`.\nRead `x1 y1 x2 y2` (top-left then bottom-right, in screen coordinates where y grows downwards) and display:\n\n```\nArea: <width * height>\nPerimeter: <2 * (width + height)>\n```",
+    "concept": "A struct can contain other structs - a **nested structure**. Access goes through each level:\n\n```c\nstruct Rectangle r;\nr.top_left.x = 0;\nint width = r.bottom_right.x - r.top_left.x;\n```",
+    "objectives": [
+     "Nest structures",
+     "Chain the dot operator",
+     "Write functions taking structs"
+    ],
+    "constraints": [
+     "|coordinates| ≤ 10^4",
+     "x2 ≥ x1 and y2 ≥ y1"
+    ],
+    "hints": [
+     "Write int width(struct Rectangle r) and int height(struct Rectangle r) helpers."
+    ],
+    "starter_code": "#include <stdio.h>\n\nstruct Point { int x, y; };\n\nstruct Rectangle {\n    struct Point top_left;\n    struct Point bottom_right;\n};\n\nint main(void) {\n    struct Rectangle r;\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nstruct Point { int x, y; };\nstruct Rectangle { struct Point top_left; struct Point bottom_right; };\n\nint width(struct Rectangle r) { return r.bottom_right.x - r.top_left.x; }\nint height(struct Rectangle r) { return r.bottom_right.y - r.top_left.y; }\n\nint main(void) {\n    struct Rectangle r;\n    scanf(\"%d %d %d %d\", &r.top_left.x, &r.top_left.y, &r.bottom_right.x, &r.bottom_right.y);\n    printf(\"Area: %d\\n\", width(r) * height(r));\n    printf(\"Perimeter: %d\\n\", 2 * (width(r) + height(r)));\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "0 0 4 3",
+      "expected": "Area: 12\nPerimeter: 14\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1 1 1 1",
+      "expected": "Area: 0\nPerimeter: 0\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "-5 -5 5 5",
+      "expected": "Area: 100\nPerimeter: 40\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "2 3 10 4",
+      "expected": "Area: 8\nPerimeter: 18\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 3
+   },
+   {
+    "code": "M10.4",
+    "title": "Best Student",
+    "difficulty": "medium",
+    "statement": "Read `n`, then `n` lines `name grade` (grade is an integer). Display:\n\n```\nBest: <name> (<grade>)\nAverage: <class average, 2 decimals>\n```\nIf several students share the best grade, keep the **first** one.",
+    "concept": "An **array of structs** models a table of records:\n\n```c\ntypedef struct { char name[50]; int grade; } Student;\nStudent cls[100];\nscanf(\"%49s %d\", cls[i].name, &cls[i].grade);\n```",
+    "objectives": [
+     "Use arrays of structs",
+     "Search records"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 100",
+     "0 ≤ grade ≤ 100"
+    ],
+    "hints": [
+     "Keep the index of the best student, not a copy.",
+     "(double)sum / n"
+    ],
+    "starter_code": "#include <stdio.h>\n\ntypedef struct {\n    char name[50];\n    int grade;\n} Student;\n\nint main(void) {\n    int n;\n    Student cls[100];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\ntypedef struct { char name[50]; int grade; } Student;\n\nint main(void) {\n    int n, best = 0;\n    long sum = 0;\n    Student c[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%49s %d\", c[i].name, &c[i].grade);\n        sum += c[i].grade;\n        if (c[i].grade > c[best].grade) best = i;\n    }\n    printf(\"Best: %s (%d)\\n\", c[best].name, c[best].grade);\n    printf(\"Average: %.2f\\n\", (double)sum / n);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3\nMarie 85\nPierre 92\nDaniel 78",
+      "expected": "Best: Pierre (92)\nAverage: 85.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\nSolo 50",
+      "expected": "Best: Solo (50)\nAverage: 50.00\n",
+      "hidden": false,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "4\nAna 90\nBen 90\nCid 70\nDee 60",
+      "expected": "Best: Ana (90)\nAverage: 77.50\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "2\nX 0\nY 0",
+      "expected": "Best: X (0)\nAverage: 0.00\n",
+      "hidden": true,
+      "compare_mode": "numeric",
+      "failure_hint": ""
+     }
+    ],
+    "order": 4
+   },
+   {
+    "code": "M10.5",
+    "title": "Library Inventory",
+    "difficulty": "hard",
+    "statement": "Model books with nested structures:\n\n```c\nstruct Date { int day, month, year; };\nstruct Book { char title[50]; struct Date published; int copies; };\n```\nRead `n`, then `n` lines `title day month year copies` (title is one word). Display the books sorted by\npublication date (oldest first; equal dates keep input order), each as\n\n```\n<title> (<YYYY-MM-DD>) x<copies>\n```\nthen a last line `Total copies: <sum>`.",
+    "concept": "Sorting records needs a **comparison function** that compares nested fields in priority order:\n\n```c\nint date_cmp(struct Date a, struct Date b) {\n    if (a.year != b.year) return a.year - b.year;\n    if (a.month != b.month) return a.month - b.month;\n    return a.day - b.day;\n}\n```\nStructs can be assigned as a whole (`tmp = books[i];`), which makes swapping easy.\nUse a **stable** sort (like insertion sort) so equal dates keep their order. `%04d-%02d-%02d` formats a date.",
+    "objectives": [
+     "Design nested structures",
+     "Write a comparison function",
+     "Sort an array of structs stably"
+    ],
+    "constraints": [
+     "1 ≤ n ≤ 100",
+     "Valid dates, 1 ≤ year ≤ 9999"
+    ],
+    "hints": [
+     "Insertion sort is stable: shift elements while date_cmp(prev, cur) > 0.",
+     "printf(\"%s (%04d-%02d-%02d) x%d\\n\", ...)"
+    ],
+    "starter_code": "#include <stdio.h>\n\nstruct Date { int day, month, year; };\n\nstruct Book {\n    char title[50];\n    struct Date published;\n    int copies;\n};\n\nint main(void) {\n    int n;\n    struct Book books[100];\n    scanf(\"%d\", &n);\n\n    return 0;\n}\n",
+    "solution_code": "#include <stdio.h>\n\nstruct Date { int day, month, year; };\nstruct Book { char title[50]; struct Date published; int copies; };\n\nint date_cmp(struct Date a, struct Date b) {\n    if (a.year != b.year) return a.year - b.year;\n    if (a.month != b.month) return a.month - b.month;\n    return a.day - b.day;\n}\n\nint main(void) {\n    int n, total = 0;\n    struct Book b[100];\n    scanf(\"%d\", &n);\n    for (int i = 0; i < n; i++) {\n        scanf(\"%49s %d %d %d %d\", b[i].title, &b[i].published.day, &b[i].published.month,\n              &b[i].published.year, &b[i].copies);\n        total += b[i].copies;\n    }\n    for (int i = 1; i < n; i++) {\n        struct Book cur = b[i];\n        int j = i - 1;\n        while (j >= 0 && date_cmp(b[j].published, cur.published) > 0) { b[j + 1] = b[j]; j--; }\n        b[j + 1] = cur;\n    }\n    for (int i = 0; i < n; i++)\n        printf(\"%s (%04d-%02d-%02d) x%d\\n\", b[i].title, b[i].published.year, b[i].published.month,\n               b[i].published.day, b[i].copies);\n    printf(\"Total copies: %d\\n\", total);\n    return 0;\n}\n",
+    "language": "c",
+    "tests": [
+     {
+      "name": "Sample 1",
+      "input": "3\nDune 1 8 1965 4\nNeuromancer 1 7 1984 2\nFoundation 1 5 1951 3",
+      "expected": "Foundation (1951-05-01) x3\nDune (1965-08-01) x4\nNeuromancer (1984-07-01) x2\nTotal copies: 9\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Sample 2",
+      "input": "1\nSolo 9 9 2009 1",
+      "expected": "Solo (2009-09-09) x1\nTotal copies: 1\n",
+      "hidden": false,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 1",
+      "input": "4\nB 2 1 2000 1\nA 1 1 2000 1\nC 1 1 2000 5\nD 31 12 1999 2",
+      "expected": "D (1999-12-31) x2\nA (2000-01-01) x1\nC (2000-01-01) x5\nB (2000-01-02) x1\nTotal copies: 9\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     },
+     {
+      "name": "Hidden 2",
+      "input": "3\nX 15 6 2010 0\nY 15 5 2010 7\nZ 14 6 2010 1",
+      "expected": "Y (2010-05-15) x7\nZ (2010-06-14) x1\nX (2010-06-15) x0\nTotal copies: 8\n",
+      "hidden": true,
+      "compare_mode": "normalized",
+      "failure_hint": ""
+     }
+    ],
+    "order": 5
+   }
+  ]
+ }
+]

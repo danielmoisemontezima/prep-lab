@@ -1,0 +1,43 @@
+# PrepITD - docker compose up -d --build   then open http://localhost:8000
+services:
+  prepitd:
+    build: .
+    image: prepitd:latest
+    container_name: prepitd
+    ports:
+      - "${PREPITD_PORT:-8000}:8000"
+    environment:
+      # Leave empty to generate a key stored in the data volume, or set a long random string.
+      PREPITD_SECRET_KEY: ${PREPITD_SECRET_KEY:-}
+      PREPITD_ALLOW_REGISTRATION: ${PREPITD_ALLOW_REGISTRATION:-1}
+      PREPITD_RUN_TIMEOUT: ${PREPITD_RUN_TIMEOUT:-2.0}
+      PREPITD_MEMORY_MB: ${PREPITD_MEMORY_MB:-128}
+      PREPITD_MAX_PARALLEL: ${PREPITD_MAX_PARALLEL:-4}
+      # PostgreSQL instead of SQLite (see the commented `db` service below):
+      # PREPITD_DATABASE_URL: postgresql+psycopg://prepitd:prepitd@db:5432/prepitd
+    volumes:
+      - prepitd-data:/app/data          # SQLite database + JWT secret survive restarts
+    # Hardening of the container that compiles and runs student code
+    read_only: true
+    tmpfs:
+      - /tmp:exec,size=256m             # sandbox work dirs (compiled programs must be executable)
+    cap_drop: [ALL]
+    # Only what the server needs to hand student code to the unprivileged `sandbox` user.
+    # Student processes lose every capability when they switch to that user.
+    cap_add: [SETUID, SETGID, CHOWN, FOWNER, KILL, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 2g
+    restart: unless-stopped
+    # Re-seed from scratch / no demo class:
+    # command: ["python", "prepitd.py", "--no-venv", "--no-browser", "--host", "0.0.0.0", "--reset-db", "--no-demo"]
+
+#  db:
+#    image: postgres:16-alpine
+#    environment: { POSTGRES_USER: prepitd, POSTGRES_PASSWORD: prepitd, POSTGRES_DB: prepitd }
+#    volumes: [prepitd-pg:/var/lib/postgresql/data]
+#    restart: unless-stopped
+
+volumes:
+  prepitd-data:
+#  prepitd-pg:
