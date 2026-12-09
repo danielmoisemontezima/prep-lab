@@ -8,6 +8,7 @@ import pytest
 _tmp = tempfile.mkdtemp(prefix="prepitd_test_")
 os.environ["PREPITD_DATA_DIR"] = _tmp
 os.environ["PREPITD_DATABASE_URL"] = f"sqlite:///{Path(_tmp, 'test.db').as_posix()}"
+os.environ["PREPITD_DEMO"] = "1"  # the API tests use the demo class and the "student" account
 os.environ["PREPITD_SECRET_KEY"] = "test-secret-key-for-unit-tests-only-0123456789"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

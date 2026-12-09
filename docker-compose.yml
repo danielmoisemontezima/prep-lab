@@ -11,6 +11,8 @@ services:
       # Leave empty to generate a key stored in the data volume, or set a long random string.
       PREPITD_SECRET_KEY: ${PREPITD_SECRET_KEY:-}
       PREPITD_ALLOW_REGISTRATION: ${PREPITD_ALLOW_REGISTRATION:-1}
+      # 1 = add the "student" test account and a demo class. 0 (default) = none, and leftovers are removed at startup.
+      PREPITD_DEMO: ${PREPITD_DEMO:-0}
       PREPITD_RUN_TIMEOUT: ${PREPITD_RUN_TIMEOUT:-2.0}
       PREPITD_MEMORY_MB: ${PREPITD_MEMORY_MB:-128}
       PREPITD_MAX_PARALLEL: ${PREPITD_MAX_PARALLEL:-4}

@@ -6,7 +6,7 @@
 Options:
     --port 8000         HTTP port               --host 0.0.0.0     bind address (127.0.0.1 = this computer only)
     --no-browser        don't open a browser    --reset-db          wipe and re-seed the database
-    --no-demo           seed without demo students / activity
+    --demo              add the "student" test account and a demo class (default: none; leftovers are removed)
     --rebuild           force a rebuild of the React frontend (needs Node.js)
     --sandbox docker    run student code in Docker containers instead of local isolated processes
     --test              run the backend test-suite and exit
@@ -173,7 +173,8 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=int(os.environ.get("PREPITD_PORT", "8000")))
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--reset-db", action="store_true")
-    parser.add_argument("--no-demo", action="store_true")
+    parser.add_argument("--demo", action="store_true", default=os.environ.get("PREPITD_DEMO", "0").lower() in ("1", "true", "yes"))
+    parser.add_argument("--no-demo", action="store_true", help=argparse.SUPPRESS)  # kept for old scripts; now the default
     parser.add_argument("--rebuild", action="store_true")
     parser.add_argument("--sandbox", choices=["local", "docker"])
     parser.add_argument("--test", action="store_true")
@@ -198,6 +199,11 @@ def main() -> None:
         r = subprocess.call([sys.executable, "-m", "pip", "install", "-q", "--disable-pip-version-check", "pytest", "httpx"])
         sys.exit(r or subprocess.call([sys.executable, "-m", "pytest", "-q", str(BACKEND / "tests")], cwd=BACKEND))
 
+    # Decide demo data before any app module is imported: the server reads PREPITD_DEMO
+    # at import time and its own startup check must make the same choice.
+    demo = args.demo and not args.no_demo
+    os.environ["PREPITD_DEMO"] = "1" if demo else "0"
+
     has_gcc = check_compiler()
     ensure_frontend(args.rebuild)
 
@@ -210,7 +216,9 @@ def main() -> None:
 
     from app.seed.seed import init_db  # noqa: E402
     say("Preparing the database …")
-    created = init_db(reset=args.reset_db, demo=not args.no_demo)
+    created = init_db(reset=args.reset_db, demo=demo)
+    if created["removed_demo"]:
+        say(f"Removed {len(created['removed_demo'])} test/demo account(s): {', '.join(created['removed_demo'])}", "g")
     if created["curriculum"]:
         say("Loaded 10 modules / 50 exercises" + (" + demo class activity" if created["demo"] else ""), "g")
 
@@ -227,8 +235,8 @@ def main() -> None:
   {C['g']}{C['b']}Ready!{C['0']}  Open {C['b']}{url}{C['0']} on this computer   (API docs: {url}/api/docs)
 {lan_info}
   Default accounts (change these passwords for real use):
-    student / student123      teacher / teacher123      admin / admin123
-    Demo class: marie.jean, pierre.louis, daniel.moise … (password student123)
+    teacher / teacher123      admin / admin123{"      student / student123 (test)" if demo else ""}
+    {"Demo class: marie.jean, pierre.louis, daniel.moise ... (password student123)" if demo else "Add your students in Admin > Import students (CSV / Excel)."}
 
   Press Ctrl+C to stop.
 """, flush=True)

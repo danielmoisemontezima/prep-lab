@@ -10,15 +10,14 @@ On the first run, the launcher does the following:
 
 1. Creates `.venv` and installs the Python dependencies.
 2. Builds the React frontend if it is not already built. A pre-built copy ships in `frontend/dist`, so Node.js is only needed if you change the UI.
-3. Initializes the SQLite database with the 10-module curriculum (50 exercises, 252 tests) and a demo class.
+3. Initializes the SQLite database with the 10-module curriculum (50 exercises, 252 tests). No test students are created, and any left over from an earlier demo run are removed at launch.
 4. Opens <http://127.0.0.1:8000> and prints the addresses other computers on the network can use (for example `http://192.168.1.233:8000`). The server listens on `0.0.0.0` by default, so the whole classroom LAN can connect.
 
 **Requirements:** Python 3.10+, and `gcc` on the `PATH` to compile student code. On Windows, use WinLibs or MSYS2. On macOS, run `xcode-select --install`. On Debian/Ubuntu, install `build-essential`.
 
 | Account | Password | Role |
 |---|---|---|
-| `student` | `student123` | Student with fresh progress (only M1 is unlocked) |
-| `marie.jean`, `pierre.louis`, `daniel.moise`, … | `student123` | Demo class with simulated history |
+| `student`, `marie.jean`, `pierre.louis`, … | `student123` | Only with `--demo` / `PREPITD_DEMO=1`: a test student and a demo class with simulated history |
 | `teacher` | `teacher123` | Teacher dashboard |
 | `admin` | `admin123` | Administrator (users, roles, system info) |
 
@@ -45,7 +44,7 @@ Every row is checked before anything is written: invalid usernames, duplicates, 
 python prepitd.py --port 8080          # another port
 python prepitd.py --host 127.0.0.1     # this computer only (default: 0.0.0.0, the whole LAN)
 python prepitd.py --reset-db           # wipe and re-seed
-python prepitd.py --no-demo            # no demo students
+python prepitd.py --demo               # add a test student + demo class (removed again on the next normal launch)
 python prepitd.py --sandbox docker     # run student code in Docker containers
 python prepitd.py --rebuild            # rebuild the frontend (needs Node.js 18+)
 python prepitd.py --test               # run the backend test suite
@@ -150,7 +149,7 @@ backend/
       curriculum_m1_m5.py      curriculum content (concepts, tasks, hints, solutions, test inputs)
       curriculum_m6_m10.py
       curriculum.py            compiles solutions → generates expected outputs → curriculum.json
-      seed.py                  schema + default accounts + demo class
+      seed.py                  schema + default accounts + optional demo class
   tests/                       end-to-end API tests (real compiler, real sandbox)
 frontend/                      React 19 + TypeScript + Vite + Monaco (bundled locally, works offline)
   src/pages/                   Login, Dashboard, Learn, Exercise, Leaderboard, Profile, Admin, teacher/*
@@ -191,6 +190,7 @@ For a multi-user server, use `PREPITD_SANDBOX=docker`. Every compile and every t
 | `PREPITD_RUN_TIMEOUT` / `PREPITD_MEMORY_MB` / `PREPITD_MAX_OUTPUT` | `2.0` / `128` / `65536` | per-test limits |
 | `PREPITD_MAX_PARALLEL` | `4` | concurrent sandbox executions |
 | `PREPITD_ALLOW_REGISTRATION` | `1` | `0` = only admins create accounts |
+| `PREPITD_DEMO` | `0` | `1` = test student + demo class; `0` = none, leftovers removed at startup |
 | `PREPITD_TOKEN_MINUTES` | `720` | JWT lifetime |
 | `PREPITD_SANDBOX_USER` | *(empty)*; `sandbox` in Docker | POSIX account that runs student code (needs a root server process) |
 

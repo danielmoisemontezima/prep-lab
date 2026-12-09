@@ -4,9 +4,10 @@ from __future__ import annotations
 import datetime as dt
 import random
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..database import Base, SessionLocal, engine
 from ..models import ActivityDay, Exercise, Module, Progress, Role, Submission, TestCase, User
 from ..security import hash_password
@@ -16,8 +17,8 @@ from . import curriculum
 DEFAULT_ACCOUNTS = [
     ("admin", "Platform Administrator", "admin123", Role.admin),
     ("teacher", "Prof. Ada Lovelace", "teacher123", Role.teacher),
-    ("student", "Demo Student", "student123", Role.student),
 ]
+TEST_STUDENT = ("student", "Demo Student", "student123", Role.student)
 
 # (username, full name, skill 0..1, days since last activity)
 DEMO_STUDENTS = [
@@ -160,17 +161,38 @@ def seed_demo_activity(db: Session) -> None:
     db.flush()
 
 
-def init_db(reset: bool = False, demo: bool = True) -> dict:
+def remove_demo_accounts(db: Session) -> list[str]:
+    """Delete the test student and the demo class, with their submissions, progress and badges.
+
+    Only accounts that still look exactly like the seeded ones (same username *and*
+    same seeded full name, student role) are removed, so a real student who happens
+    to have one of these usernames is never touched."""
+    seeded = {TEST_STUDENT[0]: TEST_STUDENT[1], **{u: n for u, n, _, _ in DEMO_STUDENTS}}
+    removed = []
+    for u in db.scalars(select(User).where(User.username.in_(list(seeded)), User.role == Role.student.value)):
+        if u.full_name == seeded[u.username]:
+            db.execute(delete(ActivityDay).where(ActivityDay.user_id == u.id))
+            db.delete(u)  # cascades to submissions, progress and badges
+            removed.append(u.username)
+    return removed
+
+
+def init_db(reset: bool = False, demo: bool | None = None) -> dict:
+    """Create the schema and seed an empty database. With demo off (the default, see
+    PREPITD_DEMO) any demo/test student accounts left from an earlier run are removed."""
+    demo = settings.demo_data if demo is None else demo
     if reset:
         reset_schema()
     else:
         create_schema()
-    created = {"accounts": [], "curriculum": False, "demo": False}
+    created = {"accounts": [], "curriculum": False, "demo": False, "removed_demo": []}
     with SessionLocal() as db:
         if db.scalar(select(User).limit(1)) is None:
-            for username, name, pw, role in DEFAULT_ACCOUNTS:
+            for username, name, pw, role in DEFAULT_ACCOUNTS + ([TEST_STUDENT] if demo else []):
                 db.add(User(username=username, full_name=name, password_hash=hash_password(pw), role=role.value))
                 created["accounts"].append((username, pw, role.value))
+        if not demo:
+            created["removed_demo"] = remove_demo_accounts(db)
         if db.scalar(select(Module).limit(1)) is None:
             load_curriculum(db, curriculum.load())
             created["curriculum"] = True

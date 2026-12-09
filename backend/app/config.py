@@ -35,6 +35,8 @@ class Settings:
     database_url = os.environ.get("PREPITD_DATABASE_URL", f"sqlite:///{(DATA_DIR / 'prepitd.db').as_posix()}")
     secret_key = _secret_key()
     jwt_algorithm = "HS256"
+    # Demo class + "student" test account. Off by default; when off, leftover demo accounts are removed at startup.
+    demo_data = os.environ.get("PREPITD_DEMO", "0").lower() in ("1", "true", "yes")
     access_token_minutes = int(os.environ.get("PREPITD_TOKEN_MINUTES", str(60 * 12)))
 
     # Sandbox
